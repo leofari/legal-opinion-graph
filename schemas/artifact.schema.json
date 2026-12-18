@@ -1,0 +1,2375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "Actor",
+          "default": "Actor",
+          "title": "Type",
+          "type": "string"
+        },
+        "displayLabel": {
+          "minLength": 1,
+          "title": "Displaylabel",
+          "type": "string"
+        },
+        "actorType": {
+          "minLength": 1,
+          "title": "Actortype",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aliases"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "displayLabel",
+        "actorType"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Alternative": {
+      "additionalProperties": false,
+      "properties": {
+        "interpretation": {
+          "minLength": 1,
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "supportingEvidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Supportingevidence",
+          "type": "array"
+        },
+        "conflictingEvidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Conflictingevidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "interpretation"
+      ],
+      "title": "Alternative",
+      "type": "object"
+    },
+    "ArtifactPin": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactId": {
+          "minLength": 1,
+          "title": "Artifactid",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifactId",
+        "digest"
+      ],
+      "title": "ArtifactPin",
+      "type": "object"
+    },
+    "Assertion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "Assertion",
+          "default": "Assertion",
+          "title": "Type",
+          "type": "string"
+        },
+        "proposition": {
+          "minLength": 1,
+          "title": "Proposition",
+          "type": "string"
+        },
+        "assertionTypes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Assertiontypes",
+          "type": "array"
+        },
+        "polarity": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Polarity"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "proposition",
+        "assertionTypes"
+      ],
+      "title": "Assertion",
+      "type": "object"
+    },
+    "CauseOfAction": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "CauseOfAction",
+          "default": "CauseOfAction",
+          "title": "Type",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "legalTheory": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legaltheory"
+        },
+        "countNumber": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Countnumber"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "label"
+      ],
+      "title": "CauseOfAction",
+      "type": "object"
+    },
+    "ChangeProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "kind": {
+          "const": "change_record",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "add",
+            "update",
+            "retire",
+            "merge",
+            "split",
+            "match_registry"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "targetIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Targetids",
+          "type": "array"
+        },
+        "base": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactPin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expectedDigests": {
+          "additionalProperties": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Expecteddigests",
+          "type": "object"
+        },
+        "replacementIds": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replacementids"
+        },
+        "conditionMap": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "propertyNames": {
+                "minLength": 1
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conditionmap"
+        }
+      },
+      "required": [
+        "id",
+        "rationale",
+        "evidence",
+        "kind",
+        "operation",
+        "targetIds"
+      ],
+      "title": "ChangeProposal",
+      "type": "object"
+    },
+    "CitationAlias": {
+      "additionalProperties": false,
+      "properties": {
+        "literal": {
+          "minLength": 1,
+          "title": "Literal",
+          "type": "string"
+        },
+        "citationSystem": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citationsystem"
+        },
+        "pinpoint": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pinpoint"
+        }
+      },
+      "required": [
+        "literal"
+      ],
+      "title": "CitationAlias",
+      "type": "object"
+    },
+    "ClaimForRelief": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "ClaimForRelief",
+          "default": "ClaimForRelief",
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "legalTheory": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legaltheory"
+        },
+        "basisMode": {
+          "anyOf": [
+            {
+              "enum": [
+                "joint",
+                "alternative"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basismode"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "description"
+      ],
+      "title": "ClaimForRelief",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Evidence"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        }
+      },
+      "required": [
+        "key",
+        "description"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "ConditionGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "enum": [
+            "all_required",
+            "alternatives",
+            "weighing_factors"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "conditionKeys": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Conditionkeys",
+          "type": "array"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "relation",
+        "conditionKeys",
+        "provenance"
+      ],
+      "title": "ConditionGroup",
+      "type": "object"
+    },
+    "Determination": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "Determination",
+          "default": "Determination",
+          "title": "Type",
+          "type": "string"
+        },
+        "determinationTypes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Determinationtypes",
+          "type": "array"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "dispositionRole": {
+          "anyOf": [
+            {
+              "enum": [
+                "overall",
+                "component"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dispositionrole"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "awardedAmount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "determinationTypes",
+        "description"
+      ],
+      "title": "Determination",
+      "type": "object"
+    },
+    "DocketIdentifier": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "tribunal": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tribunal"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "DocketIdentifier",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "predicate": {
+          "pattern": "^[a-z][a-zA-Z0-9]*$",
+          "title": "Predicate",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "qualifiers": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/TemporalValue"
+              }
+            ]
+          },
+          "title": "Qualifiers",
+          "type": "object"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "predicate",
+        "source",
+        "target",
+        "provenance"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceRefId": {
+          "minLength": 1,
+          "title": "Sourcerefid",
+          "type": "string"
+        },
+        "sourceSupport": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Sourcesupport",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "verbatim",
+            "paraphrased"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "pattern": "^/",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        }
+      },
+      "required": [
+        "sourceRefId",
+        "sourceSupport",
+        "representation"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExtractionDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "targetIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Targetids",
+          "type": "array"
+        },
+        "selected": {
+          "$ref": "#/$defs/Alternative"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/Alternative"
+          },
+          "minItems": 1,
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "targetIds",
+        "selected",
+        "alternatives",
+        "rationale"
+      ],
+      "title": "ExtractionDecision",
+      "type": "object"
+    },
+    "Formulation": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "wording": {
+          "minLength": 1,
+          "title": "Wording",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "wording",
+        "provenance"
+      ],
+      "title": "Formulation",
+      "type": "object"
+    },
+    "InstrumentDate": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "dated",
+            "signed",
+            "filed",
+            "issued",
+            "served",
+            "effective"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/TemporalValue"
+        }
+      },
+      "required": [
+        "role",
+        "value"
+      ],
+      "title": "InstrumentDate",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Jurisdiction",
+      "type": "object"
+    },
+    "LegalAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "LegalAuthority",
+          "default": "LegalAuthority",
+          "title": "Type",
+          "type": "string"
+        },
+        "authorityType": {
+          "minLength": 1,
+          "title": "Authoritytype",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CitationAlias"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alternateCitations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/CitationAlias"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternatecitations"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Jurisdiction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "issuingBody": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuingbody"
+        },
+        "provision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provision"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "effectivePeriod": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "authorityType",
+        "name"
+      ],
+      "title": "LegalAuthority",
+      "type": "object"
+    },
+    "LegalInstrument": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "LegalInstrument",
+          "default": "LegalInstrument",
+          "title": "Type",
+          "type": "string"
+        },
+        "instrumentType": {
+          "minLength": 1,
+          "title": "Instrumenttype",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "amendmentStatus": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amendmentstatus"
+        },
+        "dates": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/InstrumentDate"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dates"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "instrumentType",
+        "description"
+      ],
+      "title": "LegalInstrument",
+      "type": "object"
+    },
+    "LegalRule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "LegalRule",
+          "default": "LegalRule",
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "ruleTypes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Ruletypes",
+          "type": "array"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conditions"
+        },
+        "conditionGroups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ConditionGroup"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conditiongroups"
+        },
+        "consequence": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consequence"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Jurisdiction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "formulations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Formulation"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formulations"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "description",
+        "ruleTypes"
+      ],
+      "title": "LegalRule",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Jurisdiction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "title": "Amount",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "literal": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Literal"
+        }
+      },
+      "required": [
+        "amount"
+      ],
+      "title": "Money",
+      "type": "object"
+    },
+    "Occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "Occurrence",
+          "default": "Occurrence",
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "occurrenceType": {
+          "minLength": 1,
+          "title": "Occurrencetype",
+          "type": "string"
+        },
+        "subtype": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtype"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "description",
+        "occurrenceType"
+      ],
+      "title": "Occurrence",
+      "type": "object"
+    },
+    "PageSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "physicalPage": {
+          "minimum": 1,
+          "title": "Physicalpage",
+          "type": "integer"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "physicalPage",
+        "start",
+        "end"
+      ],
+      "title": "PageSpan",
+      "type": "object"
+    },
+    "PredicateProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "kind": {
+          "const": "add_predicate_pair",
+          "title": "Kind",
+          "type": "string"
+        },
+        "signature": {
+          "$ref": "#/$defs/PredicateSpec"
+        }
+      },
+      "required": [
+        "id",
+        "rationale",
+        "evidence",
+        "kind",
+        "signature"
+      ],
+      "title": "PredicateProposal",
+      "type": "object"
+    },
+    "PredicateSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-zA-Z0-9]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "Actor",
+            "Occurrence",
+            "Assertion",
+            "CauseOfAction",
+            "ClaimForRelief",
+            "Remedy",
+            "Proceeding",
+            "LegalInstrument",
+            "LegalRule",
+            "LegalAuthority",
+            "ReasoningStep",
+            "Determination",
+            "LegalRule.condition"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "enum": [
+            "Actor",
+            "Occurrence",
+            "Assertion",
+            "CauseOfAction",
+            "ClaimForRelief",
+            "Remedy",
+            "Proceeding",
+            "LegalInstrument",
+            "LegalRule",
+            "LegalAuthority",
+            "ReasoningStep",
+            "Determination",
+            "LegalRule.condition"
+          ],
+          "title": "Target",
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "source",
+        "target",
+        "definition"
+      ],
+      "title": "PredicateSpec",
+      "type": "object"
+    },
+    "Proceeding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "Proceeding",
+          "default": "Proceeding",
+          "title": "Type",
+          "type": "string"
+        },
+        "proceedingType": {
+          "minLength": 1,
+          "title": "Proceedingtype",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "docketIdentifiers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DocketIdentifier"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Docketidentifiers"
+        },
+        "startDate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "endDate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "proceedingType",
+        "description"
+      ],
+      "title": "Proceeding",
+      "type": "object"
+    },
+    "ReasoningStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "ReasoningStep",
+          "default": "ReasoningStep",
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "reasoningTypes": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoningtypes"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "description"
+      ],
+      "title": "ReasoningStep",
+      "type": "object"
+    },
+    "RegistryMigration": {
+      "additionalProperties": false,
+      "properties": {
+        "fromPins": {
+          "$ref": "#/$defs/RegistryPins"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reviewedCandidateDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Reviewedcandidatedigest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fromPins",
+        "rationale",
+        "reviewedCandidateDigest"
+      ],
+      "title": "RegistryMigration",
+      "type": "object"
+    },
+    "RegistryPins": {
+      "additionalProperties": false,
+      "properties": {
+        "vocabularies": {
+          "minLength": 1,
+          "title": "Vocabularies",
+          "type": "string"
+        },
+        "relationships": {
+          "minLength": 1,
+          "title": "Relationships",
+          "type": "string"
+        },
+        "vocabulariesDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Vocabulariesdigest",
+          "type": "string"
+        },
+        "relationshipsDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Relationshipsdigest",
+          "type": "string"
+        },
+        "legalRules": {
+          "minLength": 1,
+          "title": "Legalrules",
+          "type": "string"
+        },
+        "legalAuthorities": {
+          "minLength": 1,
+          "title": "Legalauthorities",
+          "type": "string"
+        },
+        "legalRulesDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Legalrulesdigest",
+          "type": "string"
+        },
+        "legalAuthoritiesDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Legalauthoritiesdigest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vocabularies",
+        "relationships",
+        "vocabulariesDigest",
+        "relationshipsDigest",
+        "legalRules",
+        "legalAuthorities",
+        "legalRulesDigest",
+        "legalAuthoritiesDigest"
+      ],
+      "title": "RegistryPins",
+      "type": "object"
+    },
+    "Remedy": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "Remedy",
+          "default": "Remedy",
+          "title": "Type",
+          "type": "string"
+        },
+        "remedyType": {
+          "minLength": 1,
+          "title": "Remedytype",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "requestedAmount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "remedyType",
+        "description"
+      ],
+      "title": "Remedy",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "textVersionId": {
+          "minLength": 1,
+          "title": "Textversionid",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "unresolved",
+            "ambiguous"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "required": [
+        "id",
+        "textVersionId",
+        "quote",
+        "status"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "SourceVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "opinionId": {
+          "minLength": 1,
+          "title": "Opinionid",
+          "type": "string"
+        },
+        "renditionId": {
+          "minLength": 1,
+          "title": "Renditionid",
+          "type": "string"
+        },
+        "pdfDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Pdfdigest",
+          "type": "string"
+        },
+        "textVersionId": {
+          "minLength": 1,
+          "title": "Textversionid",
+          "type": "string"
+        },
+        "textDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Textdigest",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/$defs/PageSpan"
+          },
+          "title": "Pages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "opinionId",
+        "renditionId",
+        "pdfDigest",
+        "textVersionId",
+        "textDigest"
+      ],
+      "title": "SourceVersion",
+      "type": "object"
+    },
+    "TemporalValue": {
+      "additionalProperties": false,
+      "properties": {
+        "literal": {
+          "minLength": 1,
+          "title": "Literal",
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "year",
+            "month",
+            "day",
+            "instant",
+            "text"
+          ],
+          "title": "Precision",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "approximate": {
+          "default": false,
+          "title": "Approximate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "literal",
+        "precision"
+      ],
+      "title": "TemporalValue",
+      "type": "object"
+    },
+    "VocabularyProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "kind": {
+          "const": "add_term",
+          "title": "Kind",
+          "type": "string"
+        },
+        "term": {
+          "$ref": "#/$defs/VocabularySpec"
+        }
+      },
+      "required": [
+        "id",
+        "rationale",
+        "evidence",
+        "kind",
+        "term"
+      ],
+      "title": "VocabularyProposal",
+      "type": "object"
+    },
+    "VocabularySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "vocabulary": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "pattern": "^[a-z][a-zA-Z0-9]*$",
+              "type": "string"
+            }
+          ],
+          "title": "Vocabulary"
+        },
+        "value": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Value",
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "broaderTerms": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Broaderterms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "vocabulary",
+        "value",
+        "definition"
+      ],
+      "title": "VocabularySpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "0.2",
+      "default": "0.2",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "artifactId": {
+      "minLength": 1,
+      "title": "Artifactid",
+      "type": "string"
+    },
+    "caseId": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Caseid",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "stage2",
+        "stage3",
+        "candidate"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "title": "Createdat",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceVersion"
+    },
+    "registryPins": {
+      "$ref": "#/$defs/RegistryPins"
+    },
+    "registryMigration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RegistryMigration"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "promptRevision": {
+      "minLength": 1,
+      "title": "Promptrevision",
+      "type": "string"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "modelSettings": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Modelsettings"
+    },
+    "parent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactPin"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "nodes": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "Actor": "#/$defs/Actor",
+            "Assertion": "#/$defs/Assertion",
+            "CauseOfAction": "#/$defs/CauseOfAction",
+            "ClaimForRelief": "#/$defs/ClaimForRelief",
+            "Determination": "#/$defs/Determination",
+            "LegalAuthority": "#/$defs/LegalAuthority",
+            "LegalInstrument": "#/$defs/LegalInstrument",
+            "LegalRule": "#/$defs/LegalRule",
+            "Occurrence": "#/$defs/Occurrence",
+            "Proceeding": "#/$defs/Proceeding",
+            "ReasoningStep": "#/$defs/ReasoningStep",
+            "Remedy": "#/$defs/Remedy"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Actor"
+          },
+          {
+            "$ref": "#/$defs/Occurrence"
+          },
+          {
+            "$ref": "#/$defs/Assertion"
+          },
+          {
+            "$ref": "#/$defs/CauseOfAction"
+          },
+          {
+            "$ref": "#/$defs/ClaimForRelief"
+          },
+          {
+            "$ref": "#/$defs/Remedy"
+          },
+          {
+            "$ref": "#/$defs/Proceeding"
+          },
+          {
+            "$ref": "#/$defs/LegalInstrument"
+          },
+          {
+            "$ref": "#/$defs/LegalRule"
+          },
+          {
+            "$ref": "#/$defs/LegalAuthority"
+          },
+          {
+            "$ref": "#/$defs/ReasoningStep"
+          },
+          {
+            "$ref": "#/$defs/Determination"
+          }
+        ]
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/Edge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "sourceReferences": {
+      "items": {
+        "$ref": "#/$defs/SourceReference"
+      },
+      "title": "Sourcereferences",
+      "type": "array"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/ExtractionDecision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "proposals": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "add_predicate_pair": "#/$defs/PredicateProposal",
+            "add_term": "#/$defs/VocabularyProposal",
+            "change_record": "#/$defs/ChangeProposal"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/VocabularyProposal"
+          },
+          {
+            "$ref": "#/$defs/PredicateProposal"
+          },
+          {
+            "$ref": "#/$defs/ChangeProposal"
+          }
+        ]
+      },
+      "title": "Proposals",
+      "type": "array"
+    }
+  },
+  "required": [
+    "artifactId",
+    "caseId",
+    "kind",
+    "createdAt",
+    "source",
+    "registryPins",
+    "promptRevision"
+  ],
+  "title": "Artifact",
+  "type": "object"
+}

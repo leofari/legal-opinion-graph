@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "0.2",
+  "artifactId": "stage3:example:first",
+  "caseId": "example",
+  "kind": "stage3",
+  "createdAt": "2026-11-30T16:00:00Z",
+  "source": {
+    "opinionId": "opinion:example",
+    "renditionId": "rendition:fictional_text_only",
+    "pdfDigest": "cd7a0459a7617cc7cc9228f7bebfd34afbc8d08263e89a0ba7180e404dca43d3",
+    "textVersionId": "text:example:v1",
+    "textDigest": "d7b1768734b5801925365a8093a2d2010b1ed0507f3bc1d6a878658c60c47e31",
+    "pages": [
+      {
+        "physicalPage": 1,
+        "label": "i",
+        "start": 0,
+        "end": 361
+      },
+      {
+        "physicalPage": 2,
+        "label": "1",
+        "start": 361,
+        "end": 653
+      }
+    ]
+  },
+  "registryPins": {
+    "vocabularies": "0.2.1",
+    "relationships": "0.2.1",
+    "vocabulariesDigest": "787f39484fffcbf84364adb4a74f34fe9889b43ecc065ce56c95ce73273ec10a",
+    "relationshipsDigest": "2e747113959d9ee1a74207dc16e7a5ced6f44e67f54e8573efd70cdb0b4e6c7e",
+    "legalRules": "0.2.0",
+    "legalAuthorities": "0.2.0",
+    "legalRulesDigest": "746462826b45130af94c0122856ece2921f8483bad29efa4a05a4718df734def",
+    "legalAuthoritiesDigest": "746462826b45130af94c0122856ece2921f8483bad29efa4a05a4718df734def"
+  },
+  "promptRevision": "fictional-fixture-v0.2",
+  "parent": {
+    "artifactId": "stage2:example:first",
+    "digest": "a9907d8745f7414122fea5c51c9970b848b2b88b31e5efb9e7b1eb1c1bbece7f"
+  },
+  "nodes": [
+    {
+      "id": "stage3:example:first/object:award",
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:decision",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Determination",
+      "determinationTypes": [
+        "procedural_ruling"
+      ],
+      "description": "Award on Claim A",
+      "outcome": "granted",
+      "awardedAmount": {
+        "amount": "5000",
+        "literal": "$5,000"
+      }
+    },
+    {
+      "id": "stage3:example:first/object:dismissal",
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:decision",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Determination",
+      "determinationTypes": [
+        "procedural_ruling"
+      ],
+      "description": "Dismissal of Claim B",
+      "outcome": "dismissed"
+    },
+    {
+      "id": "stage3:example:first/object:affirmance",
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:appeal",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Determination",
+      "determinationTypes": [
+        "appellate_disposition"
+      ],
+      "description": "Affirmed trial award",
+      "outcome": "affirmed"
+    },
+    {
+      "id": "stage3:example:first/object:reversal",
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:appeal",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Determination",
+      "determinationTypes": [
+        "appellate_disposition"
+      ],
+      "description": "Reversed trial dismissal",
+      "outcome": "reversed"
+    },
+    {
+      "id": "stage3:example:first/object:reasoning",
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:assumption",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "ReasoningStep",
+      "description": "Considered the alleged direction without adoption"
+    }
+  ],
+  "edges": [
+    {
+      "id": "stage3:example:first/edge:award_scope",
+      "predicate": "addresses",
+      "source": "stage3:example:first/object:award",
+      "target": "stage2:example:first/object:claim_a",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:decision",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage3:example:first/edge:dismissal_scope",
+      "predicate": "addresses",
+      "source": "stage3:example:first/object:dismissal",
+      "target": "stage2:example:first/object:claim_b",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:decision",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage3:example:first/edge:affirms_award",
+      "predicate": "affirms",
+      "source": "stage3:example:first/object:affirmance",
+      "target": "stage3:example:first/object:award",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:appeal",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage3:example:first/edge:reverses_dismissal",
+      "predicate": "reverses",
+      "source": "stage3:example:first/object:reversal",
+      "target": "stage3:example:first/object:dismissal",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:appeal",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage3:example:first/edge:reasoning_subject",
+      "predicate": "concerns",
+      "source": "stage3:example:first/object:reasoning",
+      "target": "stage2:example:first/object:lockout",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:assumption",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage3:example:first/edge:hypothetical",
+      "predicate": "usesPremise",
+      "source": "stage3:example:first/object:reasoning",
+      "target": "stage2:example:first/object:direction",
+      "qualifiers": {
+        "mode": "assumed_for_analysis"
+      },
+      "provenance": [
+        {
+          "sourceRefId": "stage3:example:first/source:assumption",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "id": "stage3:example:first/source:decision",
+      "textVersionId": "text:example:v1",
+      "quote": "The trial court awarded $5,000 on Claim A and dismissed Claim B.",
+      "status": "resolved",
+      "start": 361,
+      "end": 425
+    },
+    {
+      "id": "stage3:example:first/source:appeal",
+      "textVersionId": "text:example:v1",
+      "quote": "The appellate court affirmed the award and reversed the dismissal.",
+      "status": "resolved",
+      "start": 426,
+      "end": 492
+    },
+    {
+      "id": "stage3:example:first/source:assumption",
+      "textVersionId": "text:example:v1",
+      "quote": "The panel considered the alleged direction of the attempted lockout for the sake of argument only.",
+      "status": "resolved",
+      "start": 493,
+      "end": 591
+    }
+  ],
+  "decisions": [],
+  "proposals": []
+}

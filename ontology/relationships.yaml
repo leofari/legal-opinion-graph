@@ -1,0 +1,1386 @@
+{
+  "ontologyVersion": "0.2",
+  "registryVersion": "0.2.1",
+  "conditionEndpoint": "LegalRule.condition",
+  "predicates": {
+    "addressedIn": [
+      {
+        "source": "ReasoningStep",
+        "target": "Proceeding",
+        "definition": "Reasoning is advanced or conducted in a proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:319",
+          "source_archive/prompts/proceeding.md:142",
+          "source_archive/prompts/reasoningstep.md:128"
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "source": "Determination",
+        "target": "Occurrence",
+        "definition": "Court makes a determination concerning the occurrence",
+        "sources": [
+          "source_archive/prompts/occurrence.md:114",
+          "source_archive/prompts/determination.md:176"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "Assertion",
+        "definition": "Court evaluates or resolves an asserted proposition",
+        "sources": [
+          "source_archive/prompts/assertion.md:142",
+          "source_archive/prompts/determination.md:176"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "CauseOfAction",
+        "definition": "Court decides an identifiable question concerning the count",
+        "sources": [
+          "source_archive/prompts/causeofaction.md:152",
+          "source_archive/prompts/determination.md:176"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "ClaimForRelief",
+        "definition": "Court decides an identifiable question concerning the claim",
+        "sources": [
+          "source_archive/prompts/claimforrelief.md:129",
+          "source_archive/prompts/determination.md:176"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "Remedy",
+        "definition": "Court grants, denies, modifies, or otherwise evaluates the remedy",
+        "sources": [
+          "source_archive/prompts/remedy.md:154",
+          "source_archive/prompts/determination.md:176"
+        ]
+      }
+    ],
+    "addressesCondition": [
+      {
+        "source": "Assertion",
+        "target": "LegalRule.condition",
+        "definition": "Assertion concerns a particular rule condition",
+        "sources": [
+          "source_archive/prompts/relationships.md:197",
+          "source_archive/prompts/assertion.md:132",
+          "source_archive/prompts/legalrule.md:278"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "LegalRule.condition",
+        "definition": "Determination concerns a particular rule condition",
+        "sources": [
+          "source_archive/prompts/relationships.md:333",
+          "source_archive/prompts/legalrule.md:278",
+          "source_archive/prompts/determination.md:178"
+        ]
+      }
+    ],
+    "addressesRule": [
+      {
+        "source": "Determination",
+        "target": "LegalRule",
+        "definition": "Determination concerns a legal rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:332",
+          "source_archive/prompts/legalrule.md:277",
+          "source_archive/prompts/determination.md:177"
+        ]
+      }
+    ],
+    "advancedDuring": [
+      {
+        "source": "Assertion",
+        "target": "Proceeding",
+        "definition": "Assertion is advanced in a proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:190",
+          "source_archive/prompts/assertion.md:125",
+          "source_archive/prompts/proceeding.md:141"
+        ]
+      }
+    ],
+    "advancedIn": [
+      {
+        "source": "Assertion",
+        "target": "LegalInstrument",
+        "definition": "Assertion is advanced or recorded in an instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:189",
+          "source_archive/prompts/assertion.md:124",
+          "source_archive/prompts/legalinstrument.md:165"
+        ]
+      }
+    ],
+    "advances": [
+      {
+        "source": "Actor",
+        "target": "ReasoningStep",
+        "definition": "Actor advances or conducts reasoning",
+        "sources": [
+          "source_archive/prompts/relationships.md:155",
+          "source_archive/prompts/actor.md:90",
+          "source_archive/prompts/reasoningstep.md:135"
+        ]
+      }
+    ],
+    "affiliatedWith": [
+      {
+        "source": "Actor",
+        "target": "Actor",
+        "definition": "The source Actor holds an identified affiliation with the target Actor or institution.",
+        "sources": [
+          "source_archive/prompts/relationships.md:163",
+          "source_archive/prompts/actor.md:98"
+        ],
+        "qualifiers": {
+          "role": {
+            "type": "vocabulary",
+            "required": false,
+            "vocabulary": "judicialAndProfessionalRole",
+            "values": [
+              "physician",
+              "medical_staff_member"
+            ]
+          }
+        }
+      }
+    ],
+    "affirms": [
+      {
+        "source": "Assertion",
+        "target": "Assertion",
+        "definition": "Assertion affirms another proposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:191",
+          "source_archive/prompts/assertion.md:126"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "Determination",
+        "definition": "Determination affirms an earlier adjudicative result",
+        "sources": [
+          "source_archive/prompts/relationships.md:335",
+          "source_archive/prompts/determination.md:180"
+        ]
+      }
+    ],
+    "allegesDirectionBy": [
+      {
+        "source": "Assertion",
+        "target": "Actor",
+        "definition": "The Assertion identifies the target Actor as the person who allegedly directed the specified occurrence.",
+        "qualifiers": {
+          "occurrence": {
+            "type": "reference",
+            "required": true,
+            "endpoint": "Occurrence"
+          }
+        }
+      }
+    ],
+    "allegesElementThrough": [
+      {
+        "source": "Assertion",
+        "target": "Occurrence",
+        "broaderPredicates": [
+          "concerns"
+        ],
+        "definition": "An attributed allegation identifies the occurrence said to supply the specific claim element addressed by the assertion. This link does not establish judicial adoption."
+      }
+    ],
+    "allegesPerformanceBy": [
+      {
+        "source": "Assertion",
+        "target": "Actor",
+        "definition": "The Assertion identifies the target Actor as the person who allegedly performed the specified occurrence.",
+        "qualifiers": {
+          "occurrence": {
+            "type": "reference",
+            "required": true,
+            "endpoint": "Occurrence"
+          }
+        }
+      }
+    ],
+    "amends": [
+      {
+        "source": "LegalInstrument",
+        "target": "LegalInstrument",
+        "definition": "Instrument amends an earlier instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:245",
+          "source_archive/prompts/legalinstrument.md:151"
+        ]
+      }
+    ],
+    "appliesRule": [
+      {
+        "source": "ReasoningStep",
+        "target": "LegalRule",
+        "definition": "Reasoning applies a rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:310",
+          "source_archive/prompts/legalrule.md:275",
+          "source_archive/prompts/reasoningstep.md:119"
+        ]
+      }
+    ],
+    "arisesFrom": [
+      {
+        "source": "Proceeding",
+        "target": "Proceeding",
+        "definition": "Proceeding originates from another identifiable legal process",
+        "sources": [
+          "source_archive/prompts/relationships.md:233",
+          "source_archive/prompts/proceeding.md:132"
+        ]
+      }
+    ],
+    "assertedAgainst": [
+      {
+        "source": "CauseOfAction",
+        "target": "Actor",
+        "definition": "Party against whom the count or claim is asserted",
+        "sources": [
+          "source_archive/prompts/relationships.md:213",
+          "source_archive/prompts/causeofaction.md:135"
+        ]
+      },
+      {
+        "source": "ClaimForRelief",
+        "target": "Actor",
+        "definition": "Party against whom the count or claim is asserted",
+        "sources": [
+          "source_archive/prompts/relationships.md:213",
+          "source_archive/prompts/claimforrelief.md:112"
+        ]
+      }
+    ],
+    "assertedBy": [
+      {
+        "source": "CauseOfAction",
+        "target": "Actor",
+        "definition": "Party asserts the count or claim",
+        "sources": [
+          "source_archive/prompts/relationships.md:212",
+          "source_archive/prompts/causeofaction.md:134"
+        ]
+      },
+      {
+        "source": "ClaimForRelief",
+        "target": "Actor",
+        "definition": "Party asserts the count or claim",
+        "sources": [
+          "source_archive/prompts/relationships.md:212",
+          "source_archive/prompts/claimforrelief.md:111"
+        ]
+      }
+    ],
+    "asserts": [
+      {
+        "source": "Actor",
+        "target": "Assertion",
+        "definition": "Actor advances an attributed proposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:154",
+          "source_archive/prompts/actor.md:89",
+          "source_archive/prompts/assertion.md:138"
+        ]
+      }
+    ],
+    "awardsCostsTo": [
+      {
+        "source": "Determination",
+        "target": "Actor",
+        "definition": "The determination identifies the actor as a beneficiary of a costs award. Several recipients can share a single award with allocation unspecified."
+      }
+    ],
+    "basedOn": [
+      {
+        "source": "ClaimForRelief",
+        "target": "Occurrence",
+        "definition": "Conduct allegedly supplies a basis for relief",
+        "sources": [
+          "source_archive/prompts/relationships.md:211",
+          "source_archive/prompts/occurrence.md:112",
+          "source_archive/prompts/claimforrelief.md:110"
+        ],
+        "qualifiers": {
+          "disputedBy": {
+            "type": "reference",
+            "required": false,
+            "endpoint": "Assertion"
+          }
+        }
+      }
+    ],
+    "challenges": [
+      {
+        "source": "Assertion",
+        "target": "Assertion",
+        "definition": "Assertion contests another proposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:193",
+          "source_archive/prompts/assertion.md:128"
+        ]
+      },
+      {
+        "source": "LegalInstrument",
+        "target": "CauseOfAction",
+        "definition": "Instrument challenges a particular count or claim",
+        "sources": [
+          "source_archive/prompts/relationships.md:248",
+          "source_archive/prompts/legalinstrument.md:153"
+        ]
+      },
+      {
+        "source": "LegalInstrument",
+        "target": "ClaimForRelief",
+        "definition": "Instrument challenges a particular count or claim",
+        "sources": [
+          "source_archive/prompts/relationships.md:248",
+          "source_archive/prompts/legalinstrument.md:153"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "Assertion",
+        "definition": "Reasoning challenges a proposition or argument",
+        "sources": [
+          "source_archive/prompts/relationships.md:317",
+          "source_archive/prompts/reasoningstep.md:126"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "ReasoningStep",
+        "definition": "Reasoning challenges a proposition or argument",
+        "sources": [
+          "source_archive/prompts/relationships.md:317",
+          "source_archive/prompts/reasoningstep.md:126"
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Authority cites another authority",
+        "sources": [
+          "source_archive/prompts/relationships.md:277",
+          "source_archive/prompts/legalauthority.md:157"
+        ]
+      }
+    ],
+    "citesAuthority": [
+      {
+        "source": "ReasoningStep",
+        "target": "LegalAuthority",
+        "definition": "The reasoning identifies or invokes the authority, including expressly relying on it.",
+        "sources": [
+          "source_archive/prompts/relationships.md:313",
+          "source_archive/prompts/legalauthority.md:170",
+          "source_archive/prompts/reasoningstep.md:122"
+        ]
+      }
+    ],
+    "concerns": [
+      {
+        "source": "Assertion",
+        "target": "Occurrence",
+        "definition": "Assertion concerns the occurrence",
+        "sources": [
+          "source_archive/prompts/occurrence.md:111",
+          "source_archive/prompts/assertion.md:123"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "Occurrence",
+        "definition": "Occurrence is relevant to an identifiable reasoning step",
+        "sources": [
+          "source_archive/prompts/occurrence.md:113",
+          "source_archive/prompts/reasoningstep.md:127"
+        ]
+      },
+      {
+        "source": "Assertion",
+        "target": "Actor",
+        "definition": "Identifies the subject of the assertion",
+        "sources": [
+          "source_archive/prompts/assertion.md:123"
+        ]
+      },
+      {
+        "source": "Assertion",
+        "target": "LegalInstrument",
+        "definition": "Identifies the subject of the assertion",
+        "sources": [
+          "source_archive/prompts/assertion.md:123"
+        ]
+      },
+      {
+        "source": "Assertion",
+        "target": "CauseOfAction",
+        "definition": "Assertion concerns the count",
+        "sources": [
+          "source_archive/prompts/causeofaction.md:153"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "CauseOfAction",
+        "definition": "Reasoning addresses the count",
+        "sources": [
+          "source_archive/prompts/causeofaction.md:154",
+          "source_archive/prompts/reasoningstep.md:127"
+        ]
+      },
+      {
+        "source": "Assertion",
+        "target": "ClaimForRelief",
+        "definition": "Assertion concerns the claim",
+        "sources": [
+          "source_archive/prompts/claimforrelief.md:127"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "ClaimForRelief",
+        "definition": "Reasoning addresses the claim",
+        "sources": [
+          "source_archive/prompts/claimforrelief.md:128",
+          "source_archive/prompts/reasoningstep.md:127"
+        ]
+      },
+      {
+        "source": "Assertion",
+        "target": "Remedy",
+        "definition": "Assertion concerns the requested remedy",
+        "sources": [
+          "source_archive/prompts/remedy.md:155"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "Remedy",
+        "definition": "Reasoning concerns the remedy or its availability",
+        "sources": [
+          "source_archive/prompts/remedy.md:156",
+          "source_archive/prompts/reasoningstep.md:127"
+        ]
+      },
+      {
+        "source": "Assertion",
+        "target": "LegalAuthority",
+        "definition": "An attributed proposition concerns the authority",
+        "sources": [
+          "source_archive/prompts/legalauthority.md:173"
+        ]
+      }
+    ],
+    "contradicts": [
+      {
+        "source": "Assertion",
+        "target": "Assertion",
+        "definition": "Propositions are substantively incompatible",
+        "sources": [
+          "source_archive/prompts/relationships.md:196",
+          "source_archive/prompts/assertion.md:131"
+        ],
+        "symmetric": true
+      }
+    ],
+    "correspondsTo": [
+      {
+        "source": "CauseOfAction",
+        "target": "CauseOfAction",
+        "definition": "The source-supported count in the later pleading corresponds to the count in the earlier pleading.",
+        "sources": [
+          "source_archive/prompts/relationships.md:217",
+          "source_archive/prompts/causeofaction.md:140"
+        ]
+      }
+    ],
+    "correspondsToInstrument": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalInstrument",
+        "definition": "Authority corresponds to a document represented as a LegalInstrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:284",
+          "source_archive/prompts/legalauthority.md:164"
+        ]
+      }
+    ],
+    "denies": [
+      {
+        "source": "Assertion",
+        "target": "Assertion",
+        "definition": "Assertion expressly denies another proposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:192",
+          "source_archive/prompts/assertion.md:127"
+        ]
+      }
+    ],
+    "dependsOn": [
+      {
+        "source": "LegalRule",
+        "target": "LegalRule",
+        "definition": "Rule's operation depends on another rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:299",
+          "source_archive/prompts/legalrule.md:264"
+        ]
+      }
+    ],
+    "directedToward": [
+      {
+        "source": "Occurrence",
+        "target": "Actor",
+        "definition": "Conduct is directed toward an actor",
+        "sources": [
+          "source_archive/prompts/relationships.md:177",
+          "source_archive/prompts/occurrence.md:102"
+        ]
+      }
+    ],
+    "directs": [
+      {
+        "source": "Actor",
+        "target": "Occurrence",
+        "definition": "Actor is described as directing or arranging conduct. Use this direct edge only for an expressly undisputed act or an adopted finding.",
+        "sources": [
+          "source_archive/prompts/relationships.md:153",
+          "source_archive/prompts/actor.md:88",
+          "source_archive/prompts/occurrence.md:110"
+        ],
+        "qualifiers": {
+          "basis": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "expressly_undisputed",
+              "adopted_finding"
+            ]
+          },
+          "determination": {
+            "type": "reference",
+            "required": false,
+            "endpoint": "Determination",
+            "requiredWhen": {
+              "basis": "adopted_finding"
+            }
+          }
+        }
+      }
+    ],
+    "distinguishes": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Authority distinguishes another authority",
+        "sources": [
+          "source_archive/prompts/relationships.md:280",
+          "source_archive/prompts/legalauthority.md:160"
+        ]
+      }
+    ],
+    "drawsOn": [
+      {
+        "source": "ReasoningStep",
+        "target": "ReasoningStep",
+        "definition": "Reasoning draws on another step",
+        "sources": [
+          "source_archive/prompts/relationships.md:315",
+          "source_archive/prompts/reasoningstep.md:124",
+          "source_archive/prompts/reasoningstep.md:138"
+        ]
+      }
+    ],
+    "employs": [
+      {
+        "source": "Actor",
+        "target": "Actor",
+        "definition": "Actor employs another actor",
+        "sources": [
+          "source_archive/prompts/relationships.md:162",
+          "source_archive/prompts/actor.md:97"
+        ],
+        "qualifiers": {
+          "period": {
+            "type": "temporal",
+            "required": false
+          }
+        }
+      }
+    ],
+    "establishesRule": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalRule",
+        "definition": "Authority establishes or authoritatively articulates a rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:274",
+          "source_archive/prompts/legalauthority.md:154",
+          "source_archive/prompts/legalrule.md:272"
+        ]
+      }
+    ],
+    "evaluatesCondition": [
+      {
+        "source": "ReasoningStep",
+        "target": "LegalRule.condition",
+        "definition": "Reasoning evaluates a rule condition",
+        "sources": [
+          "source_archive/prompts/relationships.md:312",
+          "source_archive/prompts/legalrule.md:276",
+          "source_archive/prompts/reasoningstep.md:121"
+        ]
+      }
+    ],
+    "excepts": [
+      {
+        "source": "LegalRule",
+        "target": "LegalRule",
+        "definition": "Rule creates an exception to another rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:296",
+          "source_archive/prompts/legalrule.md:261"
+        ]
+      }
+    ],
+    "filedIn": [
+      {
+        "source": "LegalInstrument",
+        "target": "Proceeding",
+        "definition": "Instrument is filed in a proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:243",
+          "source_archive/prompts/legalinstrument.md:146"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "source": "Actor",
+        "target": "LegalInstrument",
+        "definition": "Actor files a legal instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:157",
+          "source_archive/prompts/actor.md:92",
+          "source_archive/prompts/legalinstrument.md:160"
+        ]
+      }
+    ],
+    "follows": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Judicial authority expressly follows another authority",
+        "sources": [
+          "source_archive/prompts/relationships.md:279",
+          "source_archive/prompts/legalauthority.md:159"
+        ]
+      }
+    ],
+    "governedBy": [
+      {
+        "source": "CauseOfAction",
+        "target": "LegalRule",
+        "definition": "Rule governs evaluation of the count or claim",
+        "sources": [
+          "source_archive/prompts/relationships.md:216",
+          "source_archive/prompts/causeofaction.md:137",
+          "source_archive/prompts/legalrule.md:274"
+        ]
+      },
+      {
+        "source": "ClaimForRelief",
+        "target": "LegalRule",
+        "definition": "Rule governs evaluation of the count or claim",
+        "sources": [
+          "source_archive/prompts/relationships.md:216",
+          "source_archive/prompts/claimforrelief.md:115",
+          "source_archive/prompts/legalrule.md:274"
+        ]
+      }
+    ],
+    "heardBy": [
+      {
+        "source": "Proceeding",
+        "target": "Actor",
+        "definition": "Court or tribunal hears the proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:230",
+          "source_archive/prompts/proceeding.md:129"
+        ]
+      }
+    ],
+    "interprets": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Authority interprets another legal source",
+        "sources": [
+          "source_archive/prompts/relationships.md:278",
+          "source_archive/prompts/legalauthority.md:158"
+        ]
+      },
+      {
+        "source": "LegalRule",
+        "target": "LegalRule",
+        "definition": "Rule clarifies or interprets another rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:297",
+          "source_archive/prompts/legalrule.md:262"
+        ]
+      }
+    ],
+    "interpretsRule": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalRule",
+        "definition": "Authority interprets or clarifies a rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:275",
+          "source_archive/prompts/legalauthority.md:155",
+          "source_archive/prompts/legalrule.md:273"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "LegalRule",
+        "definition": "Reasoning interprets a rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:311",
+          "source_archive/prompts/reasoningstep.md:120"
+        ]
+      }
+    ],
+    "involvesActor": [
+      {
+        "source": "Occurrence",
+        "target": "Actor",
+        "definition": "Actor is involved in conduct without a more specific supported role",
+        "sources": [
+          "source_archive/prompts/relationships.md:178",
+          "source_archive/prompts/occurrence.md:103"
+        ]
+      }
+    ],
+    "involvesInstrument": [
+      {
+        "source": "Occurrence",
+        "target": "LegalInstrument",
+        "definition": "Occurrence concerns the creation, filing, execution, issuance, service, or use of an instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:174",
+          "source_archive/prompts/occurrence.md:98",
+          "source_archive/prompts/legalinstrument.md:163"
+        ]
+      }
+    ],
+    "issuedIn": [
+      {
+        "source": "LegalInstrument",
+        "target": "Proceeding",
+        "definition": "Instrument is issued in a proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:244",
+          "source_archive/prompts/legalinstrument.md:147"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "source": "Actor",
+        "target": "LegalInstrument",
+        "definition": "Court or authorized actor issues an instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:158",
+          "source_archive/prompts/actor.md:93",
+          "source_archive/prompts/legalinstrument.md:161"
+        ]
+      }
+    ],
+    "limits": [
+      {
+        "source": "LegalRule",
+        "target": "LegalRule",
+        "definition": "Rule restricts another rule's scope",
+        "sources": [
+          "source_archive/prompts/relationships.md:298",
+          "source_archive/prompts/legalrule.md:263"
+        ]
+      }
+    ],
+    "madeIn": [
+      {
+        "source": "Determination",
+        "target": "Proceeding",
+        "definition": "Determination is made in a proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:329",
+          "source_archive/prompts/proceeding.md:143",
+          "source_archive/prompts/determination.md:174"
+        ]
+      }
+    ],
+    "makesDetermination": [
+      {
+        "source": "Actor",
+        "target": "Determination",
+        "definition": "Adjudicator adopts a determination",
+        "sources": [
+          "source_archive/prompts/relationships.md:160",
+          "source_archive/prompts/actor.md:95",
+          "source_archive/prompts/determination.md:191"
+        ]
+      }
+    ],
+    "modifies": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Authority modifies another authority",
+        "sources": [
+          "source_archive/prompts/relationships.md:282",
+          "source_archive/prompts/legalauthority.md:162"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "Determination",
+        "definition": "Determination modifies an earlier result",
+        "sources": [
+          "source_archive/prompts/relationships.md:337",
+          "source_archive/prompts/determination.md:182"
+        ]
+      }
+    ],
+    "occursIn": [
+      {
+        "source": "Occurrence",
+        "target": "Proceeding",
+        "definition": "Occurrence takes place within an identified proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:173",
+          "source_archive/prompts/occurrence.md:97",
+          "source_archive/prompts/proceeding.md:140"
+        ]
+      }
+    ],
+    "overrules": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Authority overrules an earlier decision",
+        "sources": [
+          "source_archive/prompts/relationships.md:281",
+          "source_archive/prompts/legalauthority.md:161"
+        ]
+      }
+    ],
+    "partOf": [
+      {
+        "source": "Occurrence",
+        "target": "Occurrence",
+        "definition": "Occurrence is a component of a broader event or course of conduct",
+        "sources": [
+          "source_archive/prompts/relationships.md:175",
+          "source_archive/prompts/occurrence.md:99"
+        ]
+      },
+      {
+        "source": "ClaimForRelief",
+        "target": "CauseOfAction",
+        "definition": "Claim belongs to a pleaded count",
+        "sources": [
+          "source_archive/prompts/relationships.md:210",
+          "source_archive/prompts/causeofaction.md:151",
+          "source_archive/prompts/claimforrelief.md:109"
+        ],
+        "maxTargets": 1
+      },
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Authority is a component of a broader authority",
+        "sources": [
+          "source_archive/prompts/relationships.md:276",
+          "source_archive/prompts/legalauthority.md:156"
+        ]
+      }
+    ],
+    "partOfDisposition": [
+      {
+        "source": "Determination",
+        "target": "Determination",
+        "definition": "Narrower determination is part of a broader disposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:340",
+          "source_archive/prompts/determination.md:185"
+        ]
+      }
+    ],
+    "participatesIn": [
+      {
+        "source": "Actor",
+        "target": "Proceeding",
+        "definition": "Actor participates in a proceeding, with contextual role",
+        "sources": [
+          "source_archive/prompts/relationships.md:151",
+          "source_archive/prompts/actor.md:86",
+          "source_archive/prompts/proceeding.md:139"
+        ],
+        "qualifiers": {
+          "role": {
+            "type": "vocabulary",
+            "required": true,
+            "vocabulary": "proceduralRole",
+            "values": [
+              "plaintiff",
+              "defendant",
+              "cross_complainant",
+              "cross_defendant",
+              "appellant",
+              "respondent",
+              "petitioner",
+              "real_party_in_interest",
+              "intervenor"
+            ]
+          }
+        },
+        "targetClassificationByQualifier": {
+          "role": {
+            "appellant": {
+              "field": "proceedingType",
+              "value": "appeal"
+            },
+            "respondent": {
+              "field": "proceedingType",
+              "value": "appeal"
+            }
+          }
+        }
+      }
+    ],
+    "participatesInMotion": [
+      {
+        "source": "Actor",
+        "target": "LegalInstrument",
+        "definition": "Actor occupies the stated procedural role on the particular motion.",
+        "qualifiers": {
+          "role": {
+            "type": "vocabulary",
+            "required": true,
+            "vocabulary": "proceduralRole",
+            "values": [
+              "moving_party",
+              "opposing_party"
+            ]
+          }
+        },
+        "targetClassification": {
+          "field": "instrumentType",
+          "value": "motion"
+        }
+      }
+    ],
+    "partyTo": [
+      {
+        "source": "Actor",
+        "target": "LegalInstrument",
+        "definition": "Actor is a party to an applicable agreement or instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:159",
+          "source_archive/prompts/actor.md:94",
+          "source_archive/prompts/legalinstrument.md:162"
+        ]
+      }
+    ],
+    "performs": [
+      {
+        "source": "Actor",
+        "target": "Occurrence",
+        "definition": "Actor is described as performing conduct. Use this direct edge only for an expressly undisputed act or an adopted finding.",
+        "sources": [
+          "source_archive/prompts/relationships.md:152",
+          "source_archive/prompts/actor.md:87",
+          "source_archive/prompts/occurrence.md:109"
+        ],
+        "qualifiers": {
+          "basis": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "expressly_undisputed",
+              "adopted_finding"
+            ]
+          },
+          "determination": {
+            "type": "reference",
+            "required": false,
+            "endpoint": "Determination",
+            "requiredWhen": {
+              "basis": "adopted_finding"
+            }
+          }
+        }
+      }
+    ],
+    "pleadedIn": [
+      {
+        "source": "CauseOfAction",
+        "target": "LegalInstrument",
+        "definition": "Count appears in a pleading",
+        "sources": [
+          "source_archive/prompts/relationships.md:209",
+          "source_archive/prompts/causeofaction.md:132",
+          "source_archive/prompts/legalinstrument.md:164"
+        ],
+        "maxTargets": 1
+      }
+    ],
+    "precedes": [
+      {
+        "source": "Occurrence",
+        "target": "Occurrence",
+        "definition": "First occurrence takes place before the second",
+        "sources": [
+          "source_archive/prompts/relationships.md:176",
+          "source_archive/prompts/occurrence.md:100"
+        ]
+      }
+    ],
+    "presidedOverBy": [
+      {
+        "source": "Proceeding",
+        "target": "Actor",
+        "definition": "Identifiable adjudicator presides over the proceeding",
+        "sources": [
+          "source_archive/prompts/relationships.md:231",
+          "source_archive/prompts/proceeding.md:130"
+        ]
+      }
+    ],
+    "qualifies": [
+      {
+        "source": "Assertion",
+        "target": "Assertion",
+        "definition": "Assertion limits or modifies another proposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:194",
+          "source_archive/prompts/assertion.md:129"
+        ]
+      },
+      {
+        "source": "LegalRule",
+        "target": "LegalRule",
+        "definition": "Rule qualifies another rule or particular condition",
+        "sources": [
+          "source_archive/prompts/relationships.md:295",
+          "source_archive/prompts/legalrule.md:260"
+        ]
+      },
+      {
+        "source": "LegalRule",
+        "target": "LegalRule.condition",
+        "definition": "Rule qualifies another rule or particular condition",
+        "sources": [
+          "source_archive/prompts/relationships.md:295",
+          "source_archive/prompts/legalrule.md:260"
+        ]
+      }
+    ],
+    "recordedIn": [
+      {
+        "source": "Determination",
+        "target": "LegalInstrument",
+        "definition": "Determination is recorded in an instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:330",
+          "source_archive/prompts/legalinstrument.md:167",
+          "source_archive/prompts/determination.md:175"
+        ]
+      }
+    ],
+    "reliesOnAuthority": [
+      {
+        "source": "ReasoningStep",
+        "target": "LegalAuthority",
+        "definition": "Reasoning substantively relies on an authority",
+        "sources": [
+          "source_archive/prompts/relationships.md:314",
+          "source_archive/prompts/legalauthority.md:171",
+          "source_archive/prompts/reasoningstep.md:123"
+        ],
+        "broaderPredicates": [
+          "citesAuthority"
+        ]
+      }
+    ],
+    "replaces": [
+      {
+        "source": "CauseOfAction",
+        "target": "CauseOfAction",
+        "definition": "A later count replaces an earlier pleaded count",
+        "sources": [
+          "source_archive/prompts/relationships.md:218",
+          "source_archive/prompts/causeofaction.md:141"
+        ]
+      }
+    ],
+    "represents": [
+      {
+        "source": "Actor",
+        "target": "Actor",
+        "definition": "Actor acts as legal representative for another actor",
+        "sources": [
+          "source_archive/prompts/relationships.md:161",
+          "source_archive/prompts/actor.md:96"
+        ]
+      }
+    ],
+    "requestedIn": [
+      {
+        "source": "Remedy",
+        "target": "LegalInstrument",
+        "definition": "Relief is requested in an identifiable instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:263",
+          "source_archive/prompts/remedy.md:143",
+          "source_archive/prompts/legalinstrument.md:166"
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "source": "Actor",
+        "target": "Remedy",
+        "definition": "Actor requests identifiable relief",
+        "sources": [
+          "source_archive/prompts/relationships.md:156",
+          "source_archive/prompts/actor.md:91",
+          "source_archive/prompts/remedy.md:151"
+        ]
+      }
+    ],
+    "respondsTo": [
+      {
+        "source": "LegalInstrument",
+        "target": "LegalInstrument",
+        "definition": "Instrument responds formally to another instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:247",
+          "source_archive/prompts/legalinstrument.md:152"
+        ]
+      }
+    ],
+    "reverses": [
+      {
+        "source": "Determination",
+        "target": "Determination",
+        "definition": "Determination reverses an earlier adjudicative result",
+        "sources": [
+          "source_archive/prompts/relationships.md:336",
+          "source_archive/prompts/determination.md:181"
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Proceeding",
+        "target": "Proceeding",
+        "definition": "Appellate proceeding reviews a lower proceeding's decision",
+        "sources": [
+          "source_archive/prompts/relationships.md:232",
+          "source_archive/prompts/proceeding.md:131"
+        ]
+      }
+    ],
+    "reviewsOrder": [
+      {
+        "source": "Determination",
+        "target": "LegalInstrument",
+        "definition": "The determination identifies a specific order as the subject of appellate or other review. The link applies to jurisdictional dispositions as well as merits rulings."
+      }
+    ],
+    "rulesOn": [
+      {
+        "source": "Determination",
+        "target": "LegalInstrument",
+        "definition": "Determination resolves an identifiable motion or procedural request",
+        "sources": [
+          "source_archive/prompts/relationships.md:334",
+          "source_archive/prompts/determination.md:179"
+        ]
+      }
+    ],
+    "seeks": [
+      {
+        "source": "CauseOfAction",
+        "target": "Remedy",
+        "definition": "Count or claim is associated with requested relief",
+        "sources": [
+          "source_archive/prompts/relationships.md:215",
+          "source_archive/prompts/causeofaction.md:136",
+          "source_archive/prompts/remedy.md:152"
+        ]
+      },
+      {
+        "source": "ClaimForRelief",
+        "target": "Remedy",
+        "definition": "Count or claim is associated with requested relief",
+        "sources": [
+          "source_archive/prompts/relationships.md:215",
+          "source_archive/prompts/claimforrelief.md:114",
+          "source_archive/prompts/remedy.md:153"
+        ]
+      }
+    ],
+    "subruleOf": [
+      {
+        "source": "LegalRule",
+        "target": "LegalRule",
+        "definition": "Rule forms a distinct component of a broader legal framework",
+        "sources": [
+          "source_archive/prompts/relationships.md:294",
+          "source_archive/prompts/legalrule.md:259"
+        ]
+      }
+    ],
+    "supersedes": [
+      {
+        "source": "LegalInstrument",
+        "target": "LegalInstrument",
+        "definition": "Instrument supersedes an earlier instrument",
+        "sources": [
+          "source_archive/prompts/relationships.md:246",
+          "source_archive/prompts/legalinstrument.md:150"
+        ]
+      },
+      {
+        "source": "LegalAuthority",
+        "target": "LegalAuthority",
+        "definition": "Authority or legal version supersedes another",
+        "sources": [
+          "source_archive/prompts/relationships.md:283",
+          "source_archive/prompts/legalauthority.md:163"
+        ]
+      }
+    ],
+    "supportedBy": [
+      {
+        "source": "ClaimForRelief",
+        "target": "Assertion",
+        "definition": "Attributed proposition supports the asserted claim",
+        "sources": [
+          "source_archive/prompts/relationships.md:214",
+          "source_archive/prompts/assertion.md:139",
+          "source_archive/prompts/claimforrelief.md:113"
+        ]
+      }
+    ],
+    "supports": [
+      {
+        "source": "Assertion",
+        "target": "Assertion",
+        "definition": "Assertion is advanced in support of another proposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:195",
+          "source_archive/prompts/assertion.md:130"
+        ]
+      },
+      {
+        "source": "Determination",
+        "target": "Determination",
+        "definition": "Adopted conclusion supports another adopted conclusion",
+        "sources": [
+          "source_archive/prompts/relationships.md:339",
+          "source_archive/prompts/determination.md:184"
+        ]
+      }
+    ],
+    "supportsConclusion": [
+      {
+        "source": "ReasoningStep",
+        "target": "Assertion",
+        "definition": "Reasoning supports a proposition or adopted conclusion",
+        "sources": [
+          "source_archive/prompts/relationships.md:316",
+          "source_archive/prompts/assertion.md:141",
+          "source_archive/prompts/reasoningstep.md:125"
+        ]
+      },
+      {
+        "source": "ReasoningStep",
+        "target": "Determination",
+        "definition": "Reasoning supports a proposition or adopted conclusion",
+        "sources": [
+          "source_archive/prompts/relationships.md:316",
+          "source_archive/prompts/reasoningstep.md:125",
+          "source_archive/prompts/determination.md:193"
+        ]
+      }
+    ],
+    "supportsRule": [
+      {
+        "source": "LegalAuthority",
+        "target": "LegalRule",
+        "definition": "Authority provides support for a rule",
+        "sources": [
+          "source_archive/prompts/relationships.md:273",
+          "source_archive/prompts/legalauthority.md:153",
+          "source_archive/prompts/legalrule.md:271"
+        ]
+      }
+    ],
+    "usesPremise": [
+      {
+        "source": "ReasoningStep",
+        "target": "Assertion",
+        "definition": "Reasoning uses an attributed proposition",
+        "sources": [
+          "source_archive/prompts/relationships.md:309",
+          "source_archive/prompts/assertion.md:140",
+          "source_archive/prompts/reasoningstep.md:118"
+        ],
+        "qualifiers": {
+          "mode": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "adopted_as_premise",
+              "assumed_for_analysis",
+              "considered_without_adoption"
+            ]
+          }
+        }
+      }
+    ],
+    "vacates": [
+      {
+        "source": "Determination",
+        "target": "Determination",
+        "definition": "Determination vacates an earlier result",
+        "sources": [
+          "source_archive/prompts/relationships.md:338",
+          "source_archive/prompts/determination.md:183"
+        ]
+      }
+    ]
+  }
+}

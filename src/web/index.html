@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Legal Opinion IR</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#library"><span class="brand-mark" data-icon="brand" aria-hidden="true"></span><span>Legal Opinion IR<small>Research workbench</small></span></a>
+    <nav aria-label="Workbench">
+      <p>Workspace</p>
+      <a href="#library" data-nav="library"><i data-icon="library"></i>Case library</a>
+      <a href="#extraction" data-nav="extraction"><i data-icon="layers"></i>Extraction</a>
+      <a href="#validation" data-nav="validation"><i data-icon="check"></i>Validation</a>
+      <a href="#review" data-nav="review"><i data-icon="review"></i>Manual review</a>
+      <p>Configuration</p>
+      <a href="#registries" data-nav="registries"><i data-icon="database"></i>Legal registries</a>
+      <a href="#guidelines" data-nav="guidelines"><i data-icon="review"></i>Extraction guidelines</a>
+      <a href="#settings" data-nav="settings"><i data-icon="settings"></i>Settings</a>
+    </nav>
+    <div class="local"><span class="dot"></span><span>Local workspace<small>On this Mac</small></span></div>
+  </aside>
+  <div class="workspace">
+    <header class="top"><span class="breadcrumb" id="breadcrumb"></span><span class="prototype"><i data-icon="code"></i>Prototype</span></header>
+    <main id="content" tabindex="-1"></main>
+  </div>
+  <div id="notice" class="notice" role="status"></div>
+  <input id="pdf" type="file" accept=".pdf,application/pdf" hidden>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ArtifactPin": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactId": {
+          "minLength": 1,
+          "title": "Artifactid",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifactId",
+        "digest"
+      ],
+      "title": "ArtifactPin",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "artifact": {
+      "$ref": "#/$defs/ArtifactPin"
+    },
+    "targetId": {
+      "minLength": 1,
+      "title": "Targetid",
+      "type": "string"
+    },
+    "disposition": {
+      "enum": [
+        "accept",
+        "reject",
+        "revise",
+        "defer"
+      ],
+      "title": "Disposition",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "recordedAt": {
+      "format": "date-time",
+      "title": "Recordedat",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "artifact",
+    "targetId",
+    "disposition",
+    "reviewer",
+    "rationale",
+    "recordedAt"
+  ],
+  "title": "ReviewDecision",
+  "type": "object"
+}

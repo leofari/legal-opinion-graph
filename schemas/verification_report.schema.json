@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ArtifactPin": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactId": {
+          "minLength": 1,
+          "title": "Artifactid",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifactId",
+        "digest"
+      ],
+      "title": "ArtifactPin",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceRefId": {
+          "minLength": 1,
+          "title": "Sourcerefid",
+          "type": "string"
+        },
+        "sourceSupport": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Sourcesupport",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "verbatim",
+            "paraphrased"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "pattern": "^/",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        }
+      },
+      "required": [
+        "sourceRefId",
+        "sourceSupport",
+        "representation"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "check": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Check",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "review",
+            "info"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "targetIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Targetids",
+          "type": "array"
+        },
+        "proposalIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Proposalids",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "check",
+        "severity",
+        "message"
+      ],
+      "title": "Finding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {
+      "$ref": "#/$defs/ArtifactPin"
+    },
+    "verifier": {
+      "enum": [
+        "python",
+        "independent_semantic"
+      ],
+      "title": "Verifier",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "artifact",
+    "verifier",
+    "findings"
+  ],
+  "title": "VerificationReport",
+  "type": "object"
+}

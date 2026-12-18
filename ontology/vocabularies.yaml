@@ -1,0 +1,1335 @@
+{
+  "ontologyVersion": "0.2",
+  "registryVersion": "0.2.1",
+  "vocabularies": {
+    "actorType": {
+      "appliesTo": [
+        "Actor.actorType"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "person": {
+          "definition": "An individual human being",
+          "sources": [
+            "source_archive/prompts/actor.md:51",
+            "source_archive/prompts/vocabularies.md:113"
+          ]
+        },
+        "organization": {
+          "definition": "A corporation, business, association, institution, or other organized entity",
+          "sources": [
+            "source_archive/prompts/actor.md:52",
+            "source_archive/prompts/vocabularies.md:114"
+          ]
+        },
+        "court": {
+          "definition": "A judicial institution or tribunal",
+          "sources": [
+            "source_archive/prompts/actor.md:53",
+            "source_archive/prompts/vocabularies.md:115"
+          ]
+        },
+        "government_body": {
+          "definition": "A governmental entity or agency not more accurately classified as a court",
+          "sources": [
+            "source_archive/prompts/actor.md:54",
+            "source_archive/prompts/vocabularies.md:116"
+          ]
+        },
+        "unknown": {
+          "definition": "The source does not establish the entity's type",
+          "sources": [
+            "source_archive/prompts/actor.md:56",
+            "source_archive/prompts/vocabularies.md:118"
+          ]
+        }
+      }
+    },
+    "occurrenceType": {
+      "appliesTo": [
+        "Occurrence.occurrenceType"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "communication": {
+          "definition": "Exchange or transmission of information",
+          "sources": [
+            "source_archive/prompts/occurrence.md:50",
+            "source_archive/prompts/vocabularies.md:130"
+          ]
+        },
+        "publication": {
+          "definition": "Publication or dissemination of information",
+          "sources": [
+            "source_archive/prompts/occurrence.md:51",
+            "source_archive/prompts/vocabularies.md:131"
+          ]
+        },
+        "meeting": {
+          "definition": "Gathering or organized discussion",
+          "sources": [
+            "source_archive/prompts/occurrence.md:52",
+            "source_archive/prompts/vocabularies.md:132"
+          ]
+        },
+        "filing": {
+          "definition": "Filing or submission of a legal instrument",
+          "sources": [
+            "source_archive/prompts/occurrence.md:53",
+            "source_archive/prompts/vocabularies.md:133"
+          ]
+        },
+        "service_of_process": {
+          "definition": "Attempted or completed service of legal process",
+          "sources": [
+            "source_archive/prompts/occurrence.md:54",
+            "source_archive/prompts/vocabularies.md:134"
+          ]
+        },
+        "hearing": {
+          "definition": "Formal hearing within a legal proceeding",
+          "sources": [
+            "source_archive/prompts/occurrence.md:55",
+            "source_archive/prompts/vocabularies.md:135"
+          ]
+        },
+        "decision": {
+          "definition": "Act of making or issuing a decision",
+          "sources": [
+            "source_archive/prompts/occurrence.md:56",
+            "source_archive/prompts/vocabularies.md:136"
+          ]
+        },
+        "payment": {
+          "definition": "Transfer of money or other payment action",
+          "sources": [
+            "source_archive/prompts/occurrence.md:57",
+            "source_archive/prompts/vocabularies.md:137"
+          ]
+        },
+        "contractual_action": {
+          "definition": "Action relating to the formation, performance, modification, or termination of an agreement",
+          "sources": [
+            "source_archive/prompts/occurrence.md:58",
+            "source_archive/prompts/vocabularies.md:138"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not establish the occurrence type",
+          "sources": [
+            "source_archive/prompts/occurrence.md:60",
+            "source_archive/prompts/vocabularies.md:140"
+          ]
+        },
+        "scheduling_action": {
+          "definition": "Decision or action that changes a schedule or access through scheduling."
+        }
+      }
+    },
+    "assertionTypes": {
+      "appliesTo": [
+        "Assertion.assertionTypes"
+      ],
+      "cardinality": "multiple",
+      "requiredness": "required_nonempty",
+      "values": {
+        "factual_allegation": {
+          "definition": "Proposition concerning alleged facts, conduct, or circumstances",
+          "sources": [
+            "source_archive/prompts/assertion.md:71",
+            "source_archive/prompts/vocabularies.md:152"
+          ]
+        },
+        "factual_denial": {
+          "definition": "Denial of an alleged fact or circumstance",
+          "sources": [
+            "source_archive/prompts/assertion.md:72",
+            "source_archive/prompts/vocabularies.md:153"
+          ]
+        },
+        "legal_contention": {
+          "definition": "Proposition asserting a particular legal characterization or consequence",
+          "sources": [
+            "source_archive/prompts/assertion.md:73",
+            "source_archive/prompts/vocabularies.md:154"
+          ]
+        },
+        "legal_interpretation": {
+          "definition": "Proposition concerning the meaning or application of legal authority or a legal rule",
+          "sources": [
+            "source_archive/prompts/assertion.md:74",
+            "source_archive/prompts/vocabularies.md:155"
+          ]
+        },
+        "evidentiary_contention": {
+          "definition": "Proposition concerning the existence, significance, credibility, or sufficiency of evidence",
+          "sources": [
+            "source_archive/prompts/assertion.md:75",
+            "source_archive/prompts/vocabularies.md:156"
+          ]
+        },
+        "procedural_contention": {
+          "definition": "Proposition concerning procedural rights, obligations, requirements, or events",
+          "sources": [
+            "source_archive/prompts/assertion.md:76",
+            "source_archive/prompts/vocabularies.md:157"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not establish an appropriate classification",
+          "sources": [
+            "source_archive/prompts/assertion.md:78",
+            "source_archive/prompts/vocabularies.md:159"
+          ]
+        }
+      }
+    },
+    "polarity": {
+      "appliesTo": [
+        "Assertion.polarity"
+      ],
+      "cardinality": "single",
+      "requiredness": "optional",
+      "values": {
+        "affirmative": {
+          "definition": "Assertion affirms its subject.",
+          "sources": [
+            "source_archive/prompts/assertion.md:99",
+            "source_archive/prompts/vocabularies.md:167"
+          ]
+        },
+        "negative": {
+          "definition": "Assertion negates its subject.",
+          "sources": [
+            "source_archive/prompts/assertion.md:100",
+            "source_archive/prompts/vocabularies.md:168"
+          ]
+        },
+        "uncertain": {
+          "definition": "Assertion expresses uncertainty concerning its subject.",
+          "sources": [
+            "source_archive/prompts/assertion.md:101",
+            "source_archive/prompts/vocabularies.md:169"
+          ]
+        }
+      }
+    },
+    "legalTheory": {
+      "appliesTo": [
+        "CauseOfAction.legalTheory",
+        "ClaimForRelief.legalTheory"
+      ],
+      "cardinality": "multiple",
+      "requiredness": "optional",
+      "values": {
+        "defamation": {
+          "definition": "Liability based on an allegedly defamatory communication",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:92",
+            "source_archive/prompts/vocabularies.md:181"
+          ]
+        },
+        "libel": {
+          "definition": "Defamation through a form of communication classified as libel",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:93",
+            "source_archive/prompts/vocabularies.md:182"
+          ],
+          "broaderTerm": "defamation"
+        },
+        "slander": {
+          "definition": "Defamation through a form of communication classified as slander",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:94",
+            "source_archive/prompts/vocabularies.md:183"
+          ],
+          "broaderTerm": "defamation"
+        },
+        "abuse_of_process": {
+          "definition": "Liability based on alleged misuse of legal process",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:95",
+            "source_archive/prompts/vocabularies.md:184"
+          ]
+        },
+        "malicious_prosecution": {
+          "definition": "Liability based on allegedly wrongful initiation or maintenance of legal proceedings",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:96",
+            "source_archive/prompts/vocabularies.md:185"
+          ]
+        },
+        "breach_of_contract": {
+          "definition": "Liability based on an alleged breach of contractual obligations",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:97",
+            "source_archive/prompts/vocabularies.md:186"
+          ]
+        },
+        "negligence": {
+          "definition": "Liability based on an alleged failure to exercise legally required care",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:98",
+            "source_archive/prompts/vocabularies.md:187"
+          ]
+        },
+        "retaliation": {
+          "definition": "A claim based on alleged unlawful retaliatory conduct",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:99",
+            "source_archive/prompts/vocabularies.md:188"
+          ]
+        },
+        "intentional_infliction_of_emotional_distress": {
+          "definition": "Liability based on alleged intentional infliction of severe emotional distress",
+          "sources": [
+            "source_archive/prompts/causeofaction.md:100",
+            "source_archive/prompts/vocabularies.md:189"
+          ]
+        },
+        "interference_with_prospective_economic_relations": {
+          "definition": "Interference with prospective economic relations as a pleaded legal theory."
+        },
+        "unfair_business_practices": {
+          "definition": "Unfair business practices as a pleaded legal theory."
+        }
+      }
+    },
+    "remedyType": {
+      "appliesTo": [
+        "Remedy.remedyType"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "compensatory_damages": {
+          "definition": "Monetary compensation for alleged injury or loss",
+          "sources": [
+            "source_archive/prompts/remedy.md:94",
+            "source_archive/prompts/vocabularies.md:203"
+          ]
+        },
+        "punitive_damages": {
+          "definition": "Monetary damages requested as punishment or deterrence",
+          "sources": [
+            "source_archive/prompts/remedy.md:95",
+            "source_archive/prompts/vocabularies.md:204"
+          ]
+        },
+        "statutory_damages": {
+          "definition": "Damages provided for under a statutory framework",
+          "sources": [
+            "source_archive/prompts/remedy.md:96",
+            "source_archive/prompts/vocabularies.md:205"
+          ]
+        },
+        "nominal_damages": {
+          "definition": "Nominal monetary relief",
+          "sources": [
+            "source_archive/prompts/remedy.md:97",
+            "source_archive/prompts/vocabularies.md:206"
+          ]
+        },
+        "injunctive_relief": {
+          "definition": "Court order requiring or prohibiting specified conduct",
+          "sources": [
+            "source_archive/prompts/remedy.md:98",
+            "source_archive/prompts/vocabularies.md:207"
+          ]
+        },
+        "declaratory_relief": {
+          "definition": "Judicial declaration concerning legal rights, duties, or status",
+          "sources": [
+            "source_archive/prompts/remedy.md:99",
+            "source_archive/prompts/vocabularies.md:208"
+          ]
+        },
+        "restitution": {
+          "definition": "Restoration of money, property, or benefits",
+          "sources": [
+            "source_archive/prompts/remedy.md:100",
+            "source_archive/prompts/vocabularies.md:209"
+          ]
+        },
+        "specific_performance": {
+          "definition": "Order requiring performance of an obligation",
+          "sources": [
+            "source_archive/prompts/remedy.md:101",
+            "source_archive/prompts/vocabularies.md:210"
+          ]
+        },
+        "attorney_fees": {
+          "definition": "Requested recovery of attorney fees",
+          "sources": [
+            "source_archive/prompts/remedy.md:102",
+            "source_archive/prompts/vocabularies.md:211"
+          ]
+        },
+        "costs": {
+          "definition": "Requested recovery of litigation or other legally recoverable costs",
+          "sources": [
+            "source_archive/prompts/remedy.md:103",
+            "source_archive/prompts/vocabularies.md:212"
+          ]
+        },
+        "monetary_relief_unspecified": {
+          "definition": "Monetary relief whose particular form is not established",
+          "sources": [
+            "source_archive/prompts/remedy.md:104",
+            "source_archive/prompts/vocabularies.md:213"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not establish the remedy classification",
+          "sources": [
+            "source_archive/prompts/remedy.md:106",
+            "source_archive/prompts/vocabularies.md:215"
+          ]
+        }
+      }
+    },
+    "proceedingType": {
+      "appliesTo": [
+        "Proceeding.proceedingType"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "trial": {
+          "definition": "Litigation before a court exercising trial-level jurisdiction",
+          "sources": [
+            "source_archive/prompts/proceeding.md:83",
+            "source_archive/prompts/vocabularies.md:225"
+          ]
+        },
+        "appeal": {
+          "definition": "Appellate review of a lower tribunal's decision or order",
+          "sources": [
+            "source_archive/prompts/proceeding.md:84",
+            "source_archive/prompts/vocabularies.md:226"
+          ]
+        },
+        "arbitration": {
+          "definition": "Dispute-resolution proceeding before an arbitrator or arbitral tribunal",
+          "sources": [
+            "source_archive/prompts/proceeding.md:85",
+            "source_archive/prompts/vocabularies.md:227"
+          ]
+        },
+        "administrative": {
+          "definition": "Proceeding before an administrative agency or authorized administrative adjudicator",
+          "sources": [
+            "source_archive/prompts/proceeding.md:86",
+            "source_archive/prompts/vocabularies.md:228"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not establish the proceeding type",
+          "sources": [
+            "source_archive/prompts/proceeding.md:88",
+            "source_archive/prompts/vocabularies.md:230"
+          ]
+        }
+      }
+    },
+    "instrumentType": {
+      "appliesTo": [
+        "LegalInstrument.instrumentType"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "complaint": {
+          "definition": "Pleading initiating or asserting claims in civil litigation",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:93",
+            "source_archive/prompts/vocabularies.md:240"
+          ]
+        },
+        "cross_complaint": {
+          "definition": "Pleading asserting claims against another party through a cross-action",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:94",
+            "source_archive/prompts/vocabularies.md:241"
+          ]
+        },
+        "answer": {
+          "definition": "Responsive pleading addressing allegations",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:96",
+            "source_archive/prompts/vocabularies.md:243"
+          ]
+        },
+        "motion": {
+          "definition": "Formal request for judicial or procedural action",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:97",
+            "source_archive/prompts/vocabularies.md:244"
+          ]
+        },
+        "anti_slapp_motion": {
+          "definition": "Motion seeking relief under an anti-SLAPP statute",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:98",
+            "source_archive/prompts/vocabularies.md:245"
+          ],
+          "broaderTerm": "motion",
+          "aliases": [
+            "special motion to strike under CCP 425.16",
+            "special motion to strike under the anti-SLAPP statute"
+          ]
+        },
+        "brief": {
+          "definition": "Written presentation of legal arguments",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:99",
+            "source_archive/prompts/vocabularies.md:246"
+          ]
+        },
+        "notice_of_appeal": {
+          "definition": "Instrument initiating or giving notice of appellate review",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:100",
+            "source_archive/prompts/vocabularies.md:247"
+          ]
+        },
+        "order": {
+          "definition": "Formal directive or ruling issued by a court or other authorized body",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:101",
+            "source_archive/prompts/vocabularies.md:248"
+          ]
+        },
+        "judgment": {
+          "definition": "Formal instrument recording a judgment",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:102",
+            "source_archive/prompts/vocabularies.md:249"
+          ]
+        },
+        "appellate_opinion": {
+          "definition": "Written judicial opinion issued in an appellate proceeding",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:103",
+            "source_archive/prompts/vocabularies.md:250"
+          ]
+        },
+        "contract": {
+          "definition": "Agreement establishing or purporting to establish legal obligations",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:104",
+            "source_archive/prompts/vocabularies.md:251"
+          ]
+        },
+        "settlement_agreement": {
+          "definition": "Agreement concerning resolution of a dispute",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:105",
+            "source_archive/prompts/vocabularies.md:252"
+          ]
+        },
+        "declaration": {
+          "definition": "Formal written factual statement or declaration",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:106",
+            "source_archive/prompts/vocabularies.md:253"
+          ]
+        },
+        "affidavit": {
+          "definition": "Sworn written statement",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:107",
+            "source_archive/prompts/vocabularies.md:254"
+          ]
+        },
+        "subpoena": {
+          "definition": "Formal instrument compelling testimony, production, or other legally required action",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:108",
+            "source_archive/prompts/vocabularies.md:255"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not establish the instrument type",
+          "sources": [
+            "source_archive/prompts/legalinstrument.md:110",
+            "source_archive/prompts/vocabularies.md:257"
+          ]
+        }
+      }
+    },
+    "authorityType": {
+      "appliesTo": [
+        "LegalAuthority.authorityType"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "judicial_decision": {
+          "definition": "Decision or opinion issued by a court or judicial tribunal",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:115",
+            "source_archive/prompts/vocabularies.md:273"
+          ]
+        },
+        "statute": {
+          "definition": "Enacted legislative source",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:116",
+            "source_archive/prompts/vocabularies.md:274"
+          ]
+        },
+        "statutory_provision": {
+          "definition": "Identifiable section, subdivision, or other component of a statute",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:117",
+            "source_archive/prompts/vocabularies.md:275"
+          ]
+        },
+        "constitutional_provision": {
+          "definition": "Identifiable provision of a constitution",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:118",
+            "source_archive/prompts/vocabularies.md:276"
+          ]
+        },
+        "regulation": {
+          "definition": "Rule issued under regulatory authority",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:119",
+            "source_archive/prompts/vocabularies.md:277"
+          ]
+        },
+        "court_rule": {
+          "definition": "Rule governing judicial procedure or court administration",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:120",
+            "source_archive/prompts/vocabularies.md:278"
+          ]
+        },
+        "legal_doctrine": {
+          "definition": "Recognized doctrine invoked as an identifiable source of legal justification",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:121",
+            "source_archive/prompts/vocabularies.md:279"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not establish the authority type",
+          "sources": [
+            "source_archive/prompts/legalauthority.md:123",
+            "source_archive/prompts/vocabularies.md:281"
+          ]
+        }
+      }
+    },
+    "ruleTypes": {
+      "appliesTo": [
+        "LegalRule.ruleTypes"
+      ],
+      "cardinality": "multiple",
+      "requiredness": "required_nonempty",
+      "values": {
+        "requirement": {
+          "definition": "Establishes a legally relevant condition that must be satisfied",
+          "sources": [
+            "source_archive/prompts/legalrule.md:103",
+            "source_archive/prompts/vocabularies.md:291"
+          ]
+        },
+        "standard": {
+          "definition": "Establishes a legal criterion or framework for evaluation",
+          "sources": [
+            "source_archive/prompts/legalrule.md:104",
+            "source_archive/prompts/vocabularies.md:292"
+          ]
+        },
+        "burden": {
+          "definition": "Allocates a burden of proof, production, persuasion, or other procedural responsibility",
+          "sources": [
+            "source_archive/prompts/legalrule.md:105",
+            "source_archive/prompts/vocabularies.md:293"
+          ]
+        },
+        "prohibition": {
+          "definition": "Identifies conduct or action prohibited under applicable law",
+          "sources": [
+            "source_archive/prompts/legalrule.md:106",
+            "source_archive/prompts/vocabularies.md:294"
+          ]
+        },
+        "permission": {
+          "definition": "Identifies legally permitted conduct or authorized action",
+          "sources": [
+            "source_archive/prompts/legalrule.md:107",
+            "source_archive/prompts/vocabularies.md:295"
+          ]
+        },
+        "limitation": {
+          "definition": "Restricts the scope or operation of another rule or legal principle",
+          "sources": [
+            "source_archive/prompts/legalrule.md:108",
+            "source_archive/prompts/vocabularies.md:296"
+          ]
+        },
+        "exception": {
+          "definition": "Identifies circumstances in which a broader rule does not operate in its ordinary manner",
+          "sources": [
+            "source_archive/prompts/legalrule.md:109",
+            "source_archive/prompts/vocabularies.md:297"
+          ]
+        },
+        "presumption": {
+          "definition": "Establishes a legally relevant presumption",
+          "sources": [
+            "source_archive/prompts/legalrule.md:110",
+            "source_archive/prompts/vocabularies.md:298"
+          ]
+        },
+        "definition": {
+          "definition": "Specifies the legal meaning of a term or category",
+          "sources": [
+            "source_archive/prompts/legalrule.md:111",
+            "source_archive/prompts/vocabularies.md:299"
+          ]
+        },
+        "consequence": {
+          "definition": "Establishes a consequence following satisfaction of specified legal circumstances",
+          "sources": [
+            "source_archive/prompts/legalrule.md:112",
+            "source_archive/prompts/vocabularies.md:300"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not support an appropriate classification",
+          "sources": [
+            "source_archive/prompts/legalrule.md:114",
+            "source_archive/prompts/vocabularies.md:302"
+          ]
+        }
+      }
+    },
+    "reasoningTypes": {
+      "appliesTo": [
+        "ReasoningStep.reasoningTypes"
+      ],
+      "cardinality": "multiple",
+      "requiredness": "optional",
+      "values": {
+        "rule_application": {
+          "definition": "Applies a legal rule or standard to case-specific circumstances",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:84",
+            "source_archive/prompts/vocabularies.md:316"
+          ]
+        },
+        "rule_interpretation": {
+          "definition": "Interprets or clarifies the meaning, scope, or operation of a legal rule",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:85",
+            "source_archive/prompts/vocabularies.md:317"
+          ]
+        },
+        "factual_inference": {
+          "definition": "Draws an inference concerning facts or circumstances",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:86",
+            "source_archive/prompts/vocabularies.md:318"
+          ]
+        },
+        "evidentiary_evaluation": {
+          "definition": "Evaluates the relevance, credibility, sufficiency, or significance of evidence",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:87",
+            "source_archive/prompts/vocabularies.md:319"
+          ]
+        },
+        "precedent_analogy": {
+          "definition": "Reasons by analogy to an earlier decision",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:88",
+            "source_archive/prompts/vocabularies.md:320"
+          ]
+        },
+        "precedent_distinction": {
+          "definition": "Explains why a precedent differs materially from the matter under consideration",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:89",
+            "source_archive/prompts/vocabularies.md:321"
+          ]
+        },
+        "statutory_interpretation": {
+          "definition": "Interprets statutory text, structure, or purpose",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:90",
+            "source_archive/prompts/vocabularies.md:322"
+          ]
+        },
+        "procedural_analysis": {
+          "definition": "Evaluates procedural requirements, burdens, or consequences",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:91",
+            "source_archive/prompts/vocabularies.md:323"
+          ]
+        },
+        "counterargument": {
+          "definition": "Advances reasoning challenging another argument",
+          "sources": [
+            "source_archive/prompts/reasoningstep.md:92",
+            "source_archive/prompts/vocabularies.md:324"
+          ]
+        }
+      }
+    },
+    "determinationTypes": {
+      "appliesTo": [
+        "Determination.determinationTypes"
+      ],
+      "cardinality": "multiple",
+      "requiredness": "required_nonempty",
+      "values": {
+        "factual_finding": {
+          "definition": "Adjudicator adopts a conclusion concerning facts or circumstances",
+          "sources": [
+            "source_archive/prompts/determination.md:112",
+            "source_archive/prompts/vocabularies.md:338"
+          ]
+        },
+        "legal_conclusion": {
+          "definition": "Adjudicator adopts a conclusion concerning law, legal interpretation, or application",
+          "sources": [
+            "source_archive/prompts/determination.md:113",
+            "source_archive/prompts/vocabularies.md:339"
+          ]
+        },
+        "evidentiary_determination": {
+          "definition": "Adjudicator decides a question concerning evidence, admissibility, or evidentiary sufficiency",
+          "sources": [
+            "source_archive/prompts/determination.md:114",
+            "source_archive/prompts/vocabularies.md:340"
+          ]
+        },
+        "procedural_ruling": {
+          "definition": "Adjudicator decides a procedural motion, requirement, or issue",
+          "sources": [
+            "source_archive/prompts/determination.md:115",
+            "source_archive/prompts/vocabularies.md:341"
+          ]
+        },
+        "appellate_disposition": {
+          "definition": "Appellate court determines how an appealed ruling or judgment is treated",
+          "sources": [
+            "source_archive/prompts/determination.md:116",
+            "source_archive/prompts/vocabularies.md:342"
+          ]
+        },
+        "unknown": {
+          "definition": "Source does not establish an appropriate classification",
+          "sources": [
+            "source_archive/prompts/determination.md:118",
+            "source_archive/prompts/vocabularies.md:344"
+          ]
+        }
+      }
+    },
+    "outcome": {
+      "appliesTo": [
+        "Determination.outcome"
+      ],
+      "cardinality": "single",
+      "requiredness": "optional",
+      "values": {
+        "granted": {
+          "definition": "Court grants a request, motion, or identified form of relief",
+          "sources": [
+            "source_archive/prompts/determination.md:132",
+            "source_archive/prompts/vocabularies.md:352"
+          ]
+        },
+        "denied": {
+          "definition": "Court denies a request, motion, or identified form of relief",
+          "sources": [
+            "source_archive/prompts/determination.md:133",
+            "source_archive/prompts/vocabularies.md:353"
+          ]
+        },
+        "partially_granted": {
+          "definition": "Court grants part of a request while rejecting another part",
+          "sources": [
+            "source_archive/prompts/determination.md:134",
+            "source_archive/prompts/vocabularies.md:354"
+          ]
+        },
+        "affirmed": {
+          "definition": "Appellate court affirms a lower ruling or judgment within the identified scope",
+          "sources": [
+            "source_archive/prompts/determination.md:135",
+            "source_archive/prompts/vocabularies.md:355"
+          ]
+        },
+        "reversed": {
+          "definition": "Appellate court reverses a lower ruling or judgment within the identified scope",
+          "sources": [
+            "source_archive/prompts/determination.md:136",
+            "source_archive/prompts/vocabularies.md:356"
+          ]
+        },
+        "modified": {
+          "definition": "Court changes an earlier ruling, judgment, or disposition",
+          "sources": [
+            "source_archive/prompts/determination.md:137",
+            "source_archive/prompts/vocabularies.md:357"
+          ]
+        },
+        "vacated": {
+          "definition": "Court vacates an earlier ruling or judgment",
+          "sources": [
+            "source_archive/prompts/determination.md:138",
+            "source_archive/prompts/vocabularies.md:358"
+          ]
+        },
+        "remanded": {
+          "definition": "Court returns a matter for further proceedings",
+          "sources": [
+            "source_archive/prompts/determination.md:139",
+            "source_archive/prompts/vocabularies.md:359"
+          ]
+        },
+        "dismissed": {
+          "definition": "Court dismisses an identified claim, action, appeal, or other matter",
+          "sources": [
+            "source_archive/prompts/determination.md:140",
+            "source_archive/prompts/vocabularies.md:360"
+          ]
+        },
+        "satisfied": {
+          "definition": "Court concludes that an identified requirement or condition is satisfied",
+          "sources": [
+            "source_archive/prompts/determination.md:141",
+            "source_archive/prompts/vocabularies.md:361"
+          ]
+        },
+        "not_satisfied": {
+          "definition": "Court concludes that an identified requirement or condition has not been satisfied",
+          "sources": [
+            "source_archive/prompts/determination.md:142",
+            "source_archive/prompts/vocabularies.md:362"
+          ]
+        },
+        "not_reached": {
+          "definition": "Court expressly declines or finds it unnecessary to resolve an identified issue",
+          "sources": [
+            "source_archive/prompts/determination.md:143",
+            "source_archive/prompts/vocabularies.md:363"
+          ]
+        }
+      }
+    },
+    "proceduralRole": {
+      "appliesTo": [
+        "relationship.attributes.role"
+      ],
+      "values": {
+        "plaintiff": {
+          "definition": "Party bringing a civil claim",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:387"
+          ]
+        },
+        "defendant": {
+          "definition": "Party defending against a civil claim",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:388"
+          ]
+        },
+        "cross_complainant": {
+          "definition": "Party asserting a cross-complaint",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:389"
+          ],
+          "aliases": [
+            "cross-plaintiff"
+          ],
+          "aliasCondition": "Only when it means the party asserting a cross-complaint."
+        },
+        "cross_defendant": {
+          "definition": "Party against whom a cross-complaint is asserted",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:390"
+          ]
+        },
+        "appellant": {
+          "definition": "Party seeking appellate review",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:391"
+          ]
+        },
+        "respondent": {
+          "definition": "Party responding in an appeal",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:392"
+          ]
+        },
+        "petitioner": {
+          "definition": "Party initiating an applicable petition",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:393"
+          ]
+        },
+        "real_party_in_interest": {
+          "definition": "Party designated as the real party in interest",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:394"
+          ]
+        },
+        "moving_party": {
+          "definition": "Party advancing a motion",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:395"
+          ]
+        },
+        "opposing_party": {
+          "definition": "Party opposing a motion",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:396"
+          ]
+        },
+        "intervenor": {
+          "definition": "Party intervening in a proceeding",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:397"
+          ]
+        }
+      }
+    },
+    "judicialAndProfessionalRole": {
+      "appliesTo": [
+        "relationship.attributes.role"
+      ],
+      "values": {
+        "judge": {
+          "definition": "Adjudicator holding judicial office in the relevant proceeding.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:403"
+          ]
+        },
+        "attorney": {
+          "definition": "Lawyer acting in a professional capacity in the relevant context.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:404"
+          ],
+          "aliases": [
+            "lawyer"
+          ]
+        },
+        "witness": {
+          "definition": "Person who gives or is expected to give evidence in the identified context.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:405"
+          ]
+        },
+        "expert_witness": {
+          "definition": "Witness identified as providing specialized opinion evidence.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:406"
+          ]
+        },
+        "arbitrator": {
+          "definition": "Adjudicator conducting the identified arbitration.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:407"
+          ]
+        },
+        "employee": {
+          "definition": "Person identified as employed by the other Actor in the stated context.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:408"
+          ]
+        },
+        "employer": {
+          "definition": "Actor identified as employing the other Actor in the stated context.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:409"
+          ]
+        },
+        "physician": {
+          "definition": "Actor identified as a physician in the stated professional context.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:410"
+          ],
+          "aliases": [
+            "doctor"
+          ]
+        },
+        "medical_staff_member": {
+          "definition": "Actor identified as a member of the institution’s medical staff.",
+          "sources": [
+            "source_archive/prompts/vocabularies.md:411"
+          ]
+        }
+      }
+    },
+    "sourceSupport": {
+      "appliesTo": [
+        "provenanceUse.sourceSupport"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "explicit": {
+          "definition": "The source directly states or clearly identifies the represented information.",
+          "sources": [
+            "source_archive/prompts/provenance.md:136"
+          ]
+        },
+        "inferred": {
+          "definition": "The represented information is reasonably reconstructed from the source, but is not directly stated in the precise form extracted.",
+          "sources": [
+            "source_archive/prompts/provenance.md:154"
+          ]
+        },
+        "uncertain": {
+          "definition": "The source provides some support for a possible interpretation, but material ambiguity remains.",
+          "sources": [
+            "source_archive/prompts/provenance.md:166"
+          ]
+        }
+      }
+    },
+    "representation": {
+      "appliesTo": [
+        "provenanceUse.representation"
+      ],
+      "cardinality": "single",
+      "requiredness": "required",
+      "values": {
+        "verbatim": {
+          "definition": "The relevant extracted textual content reproduces the source's wording exactly.",
+          "sources": [
+            "source_archive/prompts/provenance.md:192"
+          ]
+        },
+        "paraphrased": {
+          "definition": "The extracted content restates the meaning of the source in different wording or expresses a relationship through standardized ontology terminology.",
+          "sources": [
+            "source_archive/prompts/provenance.md:208"
+          ]
+        }
+      }
+    },
+    "occurrenceSubtype": {
+      "appliesTo": [
+        "Occurrence.subtype"
+      ],
+      "cardinality": "single",
+      "requiredness": "optional",
+      "values": {
+        "procedural_action": {
+          "definition": "An identifiable act that carries out a procedural step in a legal matter."
+        }
+      }
+    },
+    "amendmentStatus": {
+      "appliesTo": [
+        "LegalInstrument.amendmentStatus"
+      ],
+      "cardinality": "single",
+      "requiredness": "optional",
+      "values": {
+        "amended": {
+          "definition": "Source identifies this instrument as a revision."
+        },
+        "original": {
+          "definition": "Source identifies this instrument as the original version."
+        }
+      }
+    }
+  },
+  "workflowVocabularies": {
+    "semanticFindingType": {
+      "values": {
+        "omission": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:713"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "unsupported_addition": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:714"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "misclassification": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:715"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "incorrect_attribution": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:716"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "incorrect_identity": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:717"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "incorrect_relationship": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:718"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "incorrect_rule_match": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:719"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "incorrect_authority_match": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:720"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "over_decomposition": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:721"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "under_decomposition": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:722"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "incorrect_determination": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:723"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "incorrect_provenance": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:724"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "cross_object_inconsistency": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:725"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "ontology_gap": {
+          "definition": null,
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:726"
+          ],
+          "status": "documented_workflow_term"
+        }
+      },
+      "status": "separate_from_object_vocabularies"
+    },
+    "semanticAssessment": {
+      "values": {
+        "acceptable_for_review": {
+          "definition": "The candidate IR appears substantially faithful and complete, with no identified critical errors and no unresolved issue preventing meaningful human review.",
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:922"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "revisions_required": {
+          "definition": "The review identifies one or more substantive errors or omissions that should be corrected before acceptance.",
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:928"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "inconclusive": {
+          "definition": "The available materials or unresolved ambiguities prevent a reliable overall assessment.",
+          "sources": [
+            "source_archive/prompts/semantic_validation.md:932"
+          ],
+          "status": "documented_workflow_term"
+        }
+      },
+      "status": "separate_from_object_vocabularies"
+    },
+    "irAcceptanceStatus": {
+      "values": {
+        "extracted": {
+          "definition": "Stage outputs exist but have not been reconciled",
+          "sources": [
+            "source_archive/workflow/reconciliation_and_review.md:803"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "candidate": {
+          "definition": "Reconciled candidate exists",
+          "sources": [
+            "source_archive/workflow/reconciliation_and_review.md:804"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "validation_failed": {
+          "definition": "Candidate has unresolved structural or material semantic failures",
+          "sources": [
+            "source_archive/workflow/reconciliation_and_review.md:805"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "in_review": {
+          "definition": "Human review is underway",
+          "sources": [
+            "source_archive/workflow/reconciliation_and_review.md:806"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "revisions_required": {
+          "definition": "Review identified changes necessary before acceptance",
+          "sources": [
+            "source_archive/workflow/reconciliation_and_review.md:807"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "accepted": {
+          "definition": "Human-approved, validated version",
+          "sources": [
+            "source_archive/workflow/reconciliation_and_review.md:808"
+          ],
+          "status": "documented_workflow_term"
+        },
+        "superseded": {
+          "definition": "Earlier version replaced by a later accepted version",
+          "sources": [
+            "source_archive/workflow/reconciliation_and_review.md:809"
+          ],
+          "status": "documented_workflow_term"
+        }
+      },
+      "status": "separate_from_object_vocabularies"
+    }
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CanonicalAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "authority": {
+          "$ref": "#/$defs/LegalAuthority"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/CatalogEvidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "replacedBy": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Replacedby",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "authority",
+        "evidence"
+      ],
+      "title": "CanonicalAuthority",
+      "type": "object"
+    },
+    "CatalogEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/SourceVersion"
+        },
+        "reference": {
+          "$ref": "#/$defs/SourceReference"
+        },
+        "sourceSupport": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Sourcesupport",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "verbatim",
+            "paraphrased"
+          ],
+          "title": "Representation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document",
+        "reference",
+        "sourceSupport",
+        "representation"
+      ],
+      "title": "CatalogEvidence",
+      "type": "object"
+    },
+    "CitationAlias": {
+      "additionalProperties": false,
+      "properties": {
+        "literal": {
+          "minLength": 1,
+          "title": "Literal",
+          "type": "string"
+        },
+        "citationSystem": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citationsystem"
+        },
+        "pinpoint": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pinpoint"
+        }
+      },
+      "required": [
+        "literal"
+      ],
+      "title": "CitationAlias",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceRefId": {
+          "minLength": 1,
+          "title": "Sourcerefid",
+          "type": "string"
+        },
+        "sourceSupport": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Sourcesupport",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "verbatim",
+            "paraphrased"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "pattern": "^/",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        }
+      },
+      "required": [
+        "sourceRefId",
+        "sourceSupport",
+        "representation"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Jurisdiction",
+      "type": "object"
+    },
+    "LegalAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "type": {
+          "const": "LegalAuthority",
+          "default": "LegalAuthority",
+          "title": "Type",
+          "type": "string"
+        },
+        "authorityType": {
+          "minLength": 1,
+          "title": "Authoritytype",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CitationAlias"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alternateCitations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/CitationAlias"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternatecitations"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Jurisdiction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "issuingBody": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuingbody"
+        },
+        "provision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provision"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "effectivePeriod": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "authorityType",
+        "name"
+      ],
+      "title": "LegalAuthority",
+      "type": "object"
+    },
+    "PageSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "physicalPage": {
+          "minimum": 1,
+          "title": "Physicalpage",
+          "type": "integer"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "physicalPage",
+        "start",
+        "end"
+      ],
+      "title": "PageSpan",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "textVersionId": {
+          "minLength": 1,
+          "title": "Textversionid",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "unresolved",
+            "ambiguous"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "required": [
+        "id",
+        "textVersionId",
+        "quote",
+        "status"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "SourceVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "opinionId": {
+          "minLength": 1,
+          "title": "Opinionid",
+          "type": "string"
+        },
+        "renditionId": {
+          "minLength": 1,
+          "title": "Renditionid",
+          "type": "string"
+        },
+        "pdfDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Pdfdigest",
+          "type": "string"
+        },
+        "textVersionId": {
+          "minLength": 1,
+          "title": "Textversionid",
+          "type": "string"
+        },
+        "textDigest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Textdigest",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/$defs/PageSpan"
+          },
+          "title": "Pages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "opinionId",
+        "renditionId",
+        "pdfDigest",
+        "textVersionId",
+        "textDigest"
+      ],
+      "title": "SourceVersion",
+      "type": "object"
+    },
+    "TemporalValue": {
+      "additionalProperties": false,
+      "properties": {
+        "literal": {
+          "minLength": 1,
+          "title": "Literal",
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "year",
+            "month",
+            "day",
+            "instant",
+            "text"
+          ],
+          "title": "Precision",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "approximate": {
+          "default": false,
+          "title": "Approximate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "literal",
+        "precision"
+      ],
+      "title": "TemporalValue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/CanonicalAuthority"
+      },
+      "title": "Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "records"
+  ],
+  "title": "AuthorityCatalog",
+  "type": "object"
+}

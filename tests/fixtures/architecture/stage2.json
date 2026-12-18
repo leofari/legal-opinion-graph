@@ -1,0 +1,530 @@
+{
+  "schemaVersion": "0.2",
+  "artifactId": "stage2:example:first",
+  "caseId": "example",
+  "kind": "stage2",
+  "createdAt": "2026-11-30T16:00:00Z",
+  "source": {
+    "opinionId": "opinion:example",
+    "renditionId": "rendition:fictional_text_only",
+    "pdfDigest": "cd7a0459a7617cc7cc9228f7bebfd34afbc8d08263e89a0ba7180e404dca43d3",
+    "textVersionId": "text:example:v1",
+    "textDigest": "d7b1768734b5801925365a8093a2d2010b1ed0507f3bc1d6a878658c60c47e31",
+    "pages": [
+      {
+        "physicalPage": 1,
+        "label": "i",
+        "start": 0,
+        "end": 361
+      },
+      {
+        "physicalPage": 2,
+        "label": "1",
+        "start": 361,
+        "end": 653
+      }
+    ]
+  },
+  "registryPins": {
+    "vocabularies": "0.2.1",
+    "relationships": "0.2.1",
+    "vocabulariesDigest": "787f39484fffcbf84364adb4a74f34fe9889b43ecc065ce56c95ce73273ec10a",
+    "relationshipsDigest": "2e747113959d9ee1a74207dc16e7a5ced6f44e67f54e8573efd70cdb0b4e6c7e",
+    "legalRules": "0.2.0",
+    "legalAuthorities": "0.2.0",
+    "legalRulesDigest": "746462826b45130af94c0122856ece2921f8483bad29efa4a05a4718df734def",
+    "legalAuthoritiesDigest": "746462826b45130af94c0122856ece2921f8483bad29efa4a05a4718df734def"
+  },
+  "promptRevision": "fictional-fixture-v0.2",
+  "nodes": [
+    {
+      "id": "stage2:example:first/object:original",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:pleading",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "LegalInstrument",
+      "instrumentType": "cross_complaint",
+      "description": "Original cross-complaint"
+    },
+    {
+      "id": "stage2:example:first/object:amended",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:pleading",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "LegalInstrument",
+      "instrumentType": "cross_complaint",
+      "description": "First amended cross-complaint",
+      "amendmentStatus": "amended"
+    },
+    {
+      "id": "stage2:example:first/object:count",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:count",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "CauseOfAction",
+      "label": "Count One",
+      "countNumber": "1"
+    },
+    {
+      "id": "stage2:example:first/object:claim_a",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:a",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "ClaimForRelief",
+      "description": "Late notice and interrupted access jointly supplied the basis",
+      "basisMode": "joint"
+    },
+    {
+      "id": "stage2:example:first/object:claim_b",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:b",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "ClaimForRelief",
+      "description": "Basis was the attempted lockout"
+    },
+    {
+      "id": "stage2:example:first/object:notice",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:a",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Occurrence",
+      "description": "Late notice",
+      "occurrenceType": "communication"
+    },
+    {
+      "id": "stage2:example:first/object:access",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:a",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Occurrence",
+      "description": "Interruption of access",
+      "occurrenceType": "access_interruption"
+    },
+    {
+      "id": "stage2:example:first/object:lockout",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:b",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Occurrence",
+      "description": "Attempted lockout",
+      "occurrenceType": "access_interruption"
+    },
+    {
+      "id": "stage2:example:first/object:prayer",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:request",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Remedy",
+      "remedyType": "monetary_relief_unspecified",
+      "description": "Pleading-wide damages request",
+      "requestedAmount": {
+        "amount": "25000",
+        "literal": "$25,000"
+      }
+    },
+    {
+      "id": "stage2:example:first/object:rivera",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:allegation",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Actor",
+      "displayLabel": "Rivera",
+      "actorType": "person"
+    },
+    {
+      "id": "stage2:example:first/object:northwind",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:allegation",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Actor",
+      "displayLabel": "Northwind",
+      "actorType": "unknown"
+    },
+    {
+      "id": "stage2:example:first/object:direction",
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:allegation",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "type": "Assertion",
+      "proposition": "Northwind directed the attempted lockout",
+      "assertionTypes": [
+        "factual_allegation"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "stage2:example:first/edge:amends",
+      "predicate": "amends",
+      "source": "stage2:example:first/object:amended",
+      "target": "stage2:example:first/object:original",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:pleading",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:pleaded_in",
+      "predicate": "pleadedIn",
+      "source": "stage2:example:first/object:count",
+      "target": "stage2:example:first/object:amended",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:count",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:a_part",
+      "predicate": "partOf",
+      "source": "stage2:example:first/object:claim_a",
+      "target": "stage2:example:first/object:count",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:a",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:b_part",
+      "predicate": "partOf",
+      "source": "stage2:example:first/object:claim_b",
+      "target": "stage2:example:first/object:count",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:b",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:notice_basis",
+      "predicate": "basedOn",
+      "source": "stage2:example:first/object:claim_a",
+      "target": "stage2:example:first/object:notice",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:a",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:access_basis",
+      "predicate": "basedOn",
+      "source": "stage2:example:first/object:claim_a",
+      "target": "stage2:example:first/object:access",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:a",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:lockout_basis",
+      "predicate": "basedOn",
+      "source": "stage2:example:first/object:claim_b",
+      "target": "stage2:example:first/object:lockout",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:b",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:prayer_location",
+      "predicate": "requestedIn",
+      "source": "stage2:example:first/object:prayer",
+      "target": "stage2:example:first/object:amended",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:request",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:asserts",
+      "predicate": "asserts",
+      "source": "stage2:example:first/object:rivera",
+      "target": "stage2:example:first/object:direction",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:allegation",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:alleged_direction",
+      "predicate": "allegesDirectionBy",
+      "source": "stage2:example:first/object:direction",
+      "target": "stage2:example:first/object:northwind",
+      "qualifiers": {
+        "occurrence": "stage2:example:first/object:lockout"
+      },
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:allegation",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:alleged_subject",
+      "predicate": "concerns",
+      "source": "stage2:example:first/object:direction",
+      "target": "stage2:example:first/object:lockout",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:allegation",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    },
+    {
+      "id": "stage2:example:first/edge:describes_act",
+      "predicate": "describesOccurrence",
+      "source": "stage2:example:first/object:amended",
+      "target": "stage2:example:first/object:lockout",
+      "qualifiers": {},
+      "provenance": [
+        {
+          "sourceRefId": "stage2:example:first/source:mentioned_act",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "id": "stage2:example:first/source:pleading",
+      "textVersionId": "text:example:v1",
+      "quote": "The first amended cross-complaint amended the original cross-complaint.",
+      "status": "resolved",
+      "start": 0,
+      "end": 71
+    },
+    {
+      "id": "stage2:example:first/source:count",
+      "textVersionId": "text:example:v1",
+      "quote": "Count One in the amended cross-complaint asserted two bases for relief.",
+      "status": "resolved",
+      "start": 72,
+      "end": 143
+    },
+    {
+      "id": "stage2:example:first/source:a",
+      "textVersionId": "text:example:v1",
+      "quote": "Claim A jointly relied on the late notice and interruption of access.",
+      "status": "resolved",
+      "start": 144,
+      "end": 213
+    },
+    {
+      "id": "stage2:example:first/source:b",
+      "textVersionId": "text:example:v1",
+      "quote": "Claim B rested on an attempted lockout.",
+      "status": "resolved",
+      "start": 214,
+      "end": 253
+    },
+    {
+      "id": "stage2:example:first/source:request",
+      "textVersionId": "text:example:v1",
+      "quote": "The amended pleading prayed for $25,000 overall.",
+      "status": "resolved",
+      "start": 254,
+      "end": 302
+    },
+    {
+      "id": "stage2:example:first/source:allegation",
+      "textVersionId": "text:example:v1",
+      "quote": "Rivera alleged Northwind directed the attempted lockout.",
+      "status": "resolved",
+      "start": 303,
+      "end": 359
+    },
+    {
+      "id": "stage2:example:first/source:mentioned_act",
+      "textVersionId": "text:example:v1",
+      "quote": "The amended cross-complaint described the attempted lockout.",
+      "status": "resolved",
+      "start": 592,
+      "end": 652
+    }
+  ],
+  "decisions": [
+    {
+      "id": "stage2:example:first/decision:amendment",
+      "question": "How many bases for relief does Count One describe?",
+      "targetIds": [
+        "stage2:example:first/object:count",
+        "stage2:example:first/object:claim_a",
+        "stage2:example:first/object:claim_b"
+      ],
+      "selected": {
+        "interpretation": "Two bases, with two acts jointly supplying the first.",
+        "supportingEvidence": [
+          {
+            "sourceRefId": "stage2:example:first/source:count",
+            "sourceSupport": "explicit",
+            "representation": "paraphrased"
+          },
+          {
+            "sourceRefId": "stage2:example:first/source:a",
+            "sourceSupport": "explicit",
+            "representation": "paraphrased"
+          },
+          {
+            "sourceRefId": "stage2:example:first/source:b",
+            "sourceSupport": "explicit",
+            "representation": "paraphrased"
+          }
+        ],
+        "conflictingEvidence": []
+      },
+      "alternatives": [
+        {
+          "interpretation": "Treat all acts as a single basis under one count.",
+          "supportingEvidence": [
+            {
+              "sourceRefId": "stage2:example:first/source:count",
+              "sourceSupport": "explicit",
+              "representation": "paraphrased"
+            }
+          ],
+          "conflictingEvidence": [
+            {
+              "sourceRefId": "stage2:example:first/source:b",
+              "sourceSupport": "explicit",
+              "representation": "paraphrased"
+            }
+          ]
+        }
+      ],
+      "rationale": "The printed count contains two distinct claim bases."
+    }
+  ],
+  "proposals": [
+    {
+      "id": "stage2:example:first/proposal:access",
+      "rationale": "The source distinguishes interruption of access from ordinary communication.",
+      "evidence": [
+        {
+          "sourceRefId": "stage2:example:first/source:a",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        },
+        {
+          "sourceRefId": "stage2:example:first/source:b",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "dependencies": [],
+      "kind": "add_term",
+      "term": {
+        "vocabulary": "occurrenceType",
+        "value": "access_interruption",
+        "definition": "Reported interruption or attempted denial of access.",
+        "broaderTerms": []
+      }
+    },
+    {
+      "id": "stage2:example:first/proposal:describes",
+      "rationale": "Preserve the source-supported document-to-event mention separately from liability.",
+      "evidence": [
+        {
+          "sourceRefId": "stage2:example:first/source:mentioned_act",
+          "sourceSupport": "explicit",
+          "representation": "paraphrased"
+        }
+      ],
+      "dependencies": [],
+      "kind": "add_predicate_pair",
+      "signature": {
+        "name": "describesOccurrence",
+        "source": "LegalInstrument",
+        "target": "Occurrence",
+        "definition": "A pleading or other legal instrument is expressly reported as describing the occurrence."
+      }
+    }
+  ]
+}
